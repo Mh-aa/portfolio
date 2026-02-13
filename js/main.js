@@ -40,3 +40,24 @@ new Swiper('.card__wrapper', {
 		slideLabelMessage: '{{index}} von {{slidesLength}} Zertifikaten',
 	},
 });
+
+document.querySelectorAll('nav a').forEach((link) => {
+	link.addEventListener('click', (e) => {
+		const targetId = link.getAttribute('href').slice(1);
+		const target = document.getElementById(targetId);
+		if (target) {
+			target.setAttribute('tabindex', '-1'); // macht die Section focusable
+			target.focus(); // setzt Fokus auf die Section
+		}
+	});
+});
+
+document.addEventListener('keydown', (e) => {
+	if (e.key === 'n') {
+		console.log('n');
+		// "n" für Navigation
+		const primaryHeader = document.getElementById('primary-header');
+		primaryHeader.setAttribute('tabindex', '-1');
+		primaryHeader.focus();
+	}
+});

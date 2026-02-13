@@ -13,7 +13,10 @@
 	</head>
 	<body>
 		<header class="primary-header bg-clr-dark">
-			<div class="primary-header__container container">
+			<div
+				class="primary-header__container container"
+				id="primary-header"
+			>
 				<a href="#top"
 					><svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -688,7 +691,7 @@
 					</div>
 					<!-- Projektkarte ist hardgecodet, später mit Grid dynamisch erstellen -->
 					<div class="cards-grid">
-						<div class="card flow-sm">
+						<div class="card flow-sm" tabindex="0">
 							<div class="card__image-wrapper">
 								<img
 									src="images/project-img1-450x172.png"
@@ -744,7 +747,7 @@
 								</div>
 							</div>
 						</div>
-						<div class="card flow-sm">
+						<div class="card flow-sm" tabindex="0">
 							<div class="card__image-wrapper">
 								<img
 									src="images/project-img1-450x172.png"
@@ -892,7 +895,7 @@
 				<div class="swiper__container swiper">
 					<div class="card__wrapper">
 						<ul class="card__list swiper-wrapper">
-							<li class="swiper__card swiper-slide">
+							<li class="swiper__card swiper-slide" tabindex="0">
 								<img
 									src="images/certificate1-520x387.png"
 									alt="Zertifikat: Datenstrukturen und Algorithmen von Udemy"

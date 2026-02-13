@@ -1,7 +1,10 @@
+/* Beim Design von mobile Nav: Die tabbaren Elemente müssen NUR innerhalb des Menüs sein, wenn es geöffnet ist! D.h. das muss mit JS so umgesetzt werden so lange der State vom Menü "open" ist, sonst kann der User durch die ganze Seite tabben während das Menü offen ist */
+
 :root {
 	--clr-dark: hsl(0, 0%, 10%);
 	--clr-light: hsl(0, 0%, 100%);
 	--clr-accent: hsl(270, 50%, 40%);
+	--clr-focus: hsl(110.6, 100%, 51%);
 
 	--ff-body: 'Roboto Flex', Arial, Helvetica, Verdana, sans-serif;
 	--ff-heading: 'Oxanium', 'Century Gothic', 'Trebuchet MS', Verdana, Arial,
@@ -65,8 +68,12 @@ a:active {
 	outline: none;
 }
 
-a:focus {
-	outline: 2px solid var(--clr-dark);
+:focus-visible,
+a:focus-visible {
+	outline: 3px solid var(--clr-focus);
+	-webkit-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
+	-moz-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
+	box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
 	outline-offset: 2px;
 }
 
@@ -88,11 +95,17 @@ p {
 }
 
 /* Utility classes */
-/* Make classes for:
-- font sizes and weights and colors
-- background-colors
-- margins
-- paddings(?) */
+
+.sr-only {
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	width: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+}
 
 .bg-clr-dark {
 	background-color: var(--clr-dark);
@@ -218,6 +231,10 @@ div {
 	hyphens: auto;
 }
 
+section {
+	scroll-margin-top: 8rem;
+}
+
 .logo {
 	min-width: 140px;
 }
@@ -245,7 +262,7 @@ div {
 .main-nav {
 	display: flex;
 	gap: var(--space-md);
-	display: none;
+	/* display: none; */
 }
 
 /* Hero Layout */
@@ -467,10 +484,17 @@ div {
 	border-bottom: 12px solid var(--clr-dark);
 }
 
-.card:hover,
-.card:focus {
+.card:hover {
 	border: 2px solid var(--clr-dark);
 	border-bottom: 12px solid var(--clr-dark);
+}
+
+/* Geht nur mit tabindex */
+.card:focus-visible {
+	outline: 3px solid var(--clr-focus);
+	-webkit-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
+	-moz-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
+	box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
 }
 
 .card__image-wrapper {
@@ -566,12 +590,20 @@ div {
 	text-align: center;
 }
 
+.swiper__container {
+	/* Damit button:focus-visible nicht abgeschnitten wird */
+	overflow: visible;
+	/* Regelt den Abstand zu den Pagination-bullets */
+	padding-bottom: var(--space-sm);
+}
+
 .card__wrapper {
 	width: 100%;
 	height: 100%;
+	/* Regelt den Abstand zu den Pagination-bullets */
 	margin-bottom: var(--space-sm);
 	padding-inline: min(2vw, var(--space-sm));
-	padding-bottom: var(--space-sm);
+	padding-block: var(--space-sm);
 	overflow: hidden;
 }
 
@@ -585,6 +617,14 @@ div {
 	border: 1px solid var(--clr-dark);
 	padding: min(5vw, 3em);
 	box-shadow: var(--secondary-box-shadow);
+}
+
+/* Geht nur mit tabindex */
+.swiper__card:focus-visible {
+	outline: 3px solid var(--clr-focus);
+	-webkit-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
+	-moz-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
+	box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
 }
 
 @media (min-width: 50em) {
@@ -608,8 +648,7 @@ div {
 	border-radius: 15px;
 }
 
-.swiper-slide:hover,
-.swiper-slide:focus {
+.swiper-slide:hover {
 	border: 2px solid var(--clr-dark);
 }
 
@@ -631,12 +670,10 @@ div {
 		place-items: center;
 		filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
 	}
+}
 
-	.swiper-button-next:focus-visible,
-	.swiper-button-prev:focus-visible,
-	.swiper-pagination-bullet:focus-visible {
-		outline: 3px solid var(--clr-dark);
-	}
+.swiper-pagination {
+	overflow: visible;
 }
 
 .swiper-pagination-bullet-active {
@@ -654,18 +691,6 @@ div {
 	font-weight: 600;
 	border-bottom: 2px solid currentColor;
   } */
-
-/* CSS für Icons8 Screenreader Hinweis */
-.sr-only {
-	clip: rect(1px, 1px, 1px, 1px);
-	clip-path: inset(50%);
-	height: 1px;
-	width: 1px;
-	margin: -1px;
-	overflow: hidden;
-	padding: 0;
-	position: absolute;
-}
 
 .footer__container {
 	display: flex;
