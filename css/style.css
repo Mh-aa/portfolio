@@ -255,14 +255,54 @@ section {
 	padding: var(--space-sm);
 }
 
-/* .primary-navigation {
-	align-self: center;
-} */
+.primary-navigation {
+	background-color: white;
+	position: absolute;
+	/* top verschiebt das Element von der oberen Kante des nächsten Elements aus, was ein position-value hat dsas NICHT static ist, in diesem Fall primary-header und nicht primary-header__container */
+	top: 100%;
+	left: 0;
+	width: 100vw;
+	box-shadow: var(--main-box-shadow);
+}
 
 .main-nav {
-	display: flex;
 	gap: var(--space-md);
+	color: var(--clr-dark);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 3em;
 	/* display: none; */
+}
+
+.main-nav::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	background-color: var(--clr-dark);
+	opacity: 0.5;
+	z-index: -1;
+}
+
+@media (min-width: 48em) {
+	.primary-navigation {
+		background-color: var(--clr-dark);
+		position: static;
+		width: auto;
+	}
+
+	.main-nav {
+		display: flex;
+		flex-direction: row;
+		gap: var(--space-md);
+		color: var(--clr-light);
+		padding: 0;
+	}
+
+	.main-nav::after {
+		display: none;
+	}
 }
 
 /* Hero Layout */
