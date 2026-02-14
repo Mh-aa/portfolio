@@ -41,13 +41,29 @@ new Swiper('.card__wrapper', {
 	},
 });
 
+const setFocus = function (element) {
+	element.setAttribute('tabindex', '-1');
+	element.focus();
+};
+
 document.querySelectorAll('nav a').forEach((link) => {
 	link.addEventListener('click', (e) => {
+		e.preventDefault();
+
 		const targetId = link.getAttribute('href').slice(1);
 		const target = document.getElementById(targetId);
-		if (target) {
-			target.setAttribute('tabindex', '-1'); // macht die Section focusable
-			target.focus(); // setzt Fokus auf die Section
+
+		if (!target) return;
+		if (
+			target.classList.contains('container') ||
+			target.children.length === 0
+		) {
+			setFocus(target);
+		} else {
+			const targetChild = target.querySelector('.container');
+			if (targetChild) {
+				setFocus(targetChild);
+			}
 		}
 	});
 });
