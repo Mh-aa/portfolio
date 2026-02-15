@@ -247,7 +247,7 @@ section {
 }
 
 .logo {
-	min-width: 140px;
+	height: clamp(40px, 8vw, 60px);
 }
 
 .primary-header {
@@ -263,7 +263,7 @@ section {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: var(--space-sm);
+	padding-block: var(--space-sm);
 }
 
 .primary-navigation {
@@ -296,6 +296,15 @@ section {
 	z-index: -1;
 }
 
+.hamburger-menu {
+	display: block;
+	background-color: transparent;
+}
+
+.line {
+	background-color: var(--clr-light);
+}
+
 @media (min-width: 48em) {
 	.primary-navigation {
 		background-color: var(--clr-dark);
@@ -318,6 +327,10 @@ section {
 	}
 
 	.main-nav::after {
+		display: none;
+	}
+
+	.hamburger-menu {
 		display: none;
 	}
 }
