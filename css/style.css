@@ -4,6 +4,8 @@
 	--clr-dark: hsl(0, 0%, 10%);
 	--clr-light: hsl(0, 0%, 100%);
 	--clr-accent: hsl(270, 50%, 40%);
+	--clr-accent-middle: hsl(270, 40%, 60%);
+	--clr-accent-light: hsl(270, 30%, 70%);
 	--clr-focus: hsl(110.6, 100%, 51%);
 
 	--ff-body: 'Roboto Flex', Arial, Helvetica, Verdana, sans-serif;
@@ -206,13 +208,22 @@ p {
 	margin-inline: auto;
 }
 
-.flex {
+.tags-wrapper,
+.links-wrapper,
+.icon-title-wrapper {
 	display: flex;
-	gap: var(--space-xs);
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-sm);
 }
 
-.wrap {
-	flex-wrap: wrap;
+.tag {
+	font-size: var(--fs-tag);
+	padding: 0.75em;
+	border-radius: 8px;
+	text-align: center;
+	vertical-align: middle;
+	width: fit-content;
 }
 
 /* General styling */
@@ -256,7 +267,7 @@ section {
 }
 
 .primary-navigation {
-	background-color: white;
+	background-color: var(--clr-light);
 	position: absolute;
 	/* top verschiebt das Element von der oberen Kante des nächsten Elements aus, was ein position-value hat dsas NICHT static ist, in diesem Fall primary-header und nicht primary-header__container */
 	top: 100%;
@@ -298,6 +309,12 @@ section {
 		gap: var(--space-md);
 		color: var(--clr-light);
 		padding: 0;
+	}
+	.main-nav li:hover,
+	.main-nav li:active {
+		font-weight: var(--fw-bold);
+		border-bottom: 3px solid var(--clr-light);
+		padding-bottom: var(--space-xs);
 	}
 
 	.main-nav::after {
@@ -479,8 +496,10 @@ section {
 	}
 }
 
-.skills {
-	position: relative;
+.skills-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm);
 }
 
 .skill {
@@ -492,13 +511,8 @@ section {
 	border-radius: 15px;
 }
 
-.skills-list {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-sm);
-}
-
 .projects {
+	/* Für die  Positionierung des Wave-SVG */
 	position: relative;
 }
 
@@ -551,27 +565,37 @@ section {
 	padding: var(--space-sm);
 }
 
-.card__tags-wrapper,
-.card__links-wrapper {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-sm);
-}
-
-.card__links-wrapper {
+.card__link {
 	text-transform: uppercase;
+	position: relative;
+	display: inline-block;
+	padding-left: var(--space-sm);
 }
 
-.card__tag {
-	font-size: var(--fs-tag);
-	padding: 0.75em;
-	border-radius: 8px;
-	text-align: center;
-	vertical-align: middle;
-	min-width: fit-content;
+.card__link:hover,
+.card__link:active {
+	font-weight: var(--fw-bold);
+	text-decoration: underline;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 6px;
+	text-decoration-color: var(--clr-dark);
+}
+
+.card__link::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 0;
+	height: 0;
+	border-top: 6px solid transparent;
+	border-bottom: 6px solid transparent;
+	border-left: 6px solid var(--clr-dark);
 }
 
 .about {
+	/* Für die  Positionierung des Wave-SVG */
 	position: relative;
 	padding: var(--space-md) 0 var(--space-xl) 0;
 }
