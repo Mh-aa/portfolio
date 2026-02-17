@@ -1,5 +1,11 @@
 /* Beim Design von mobile Nav: Die tabbaren Elemente müssen NUR innerhalb des Menüs sein, wenn es geöffnet ist! D.h. das muss mit JS so umgesetzt werden so lange der State vom Menü "open" ist, sonst kann der User durch die ganze Seite tabben während das Menü offen ist */
 
+/* Worttrennung noch Mal anschauen, ist bei Headings und in manchen Elementen unschön */
+
+/* Abstände im about me Bereich noch Mal anschauen */
+
+/* Mobile Menu doch mit translateY bauen? Noch Mal schauen morgen */
+
 :root {
 	--clr-dark: hsl(0, 0%, 10%);
 	--clr-light: hsl(0, 0%, 100%);
@@ -32,7 +38,7 @@
 	--space-xl: 10rem;
 	--space-xxl: 15rem;
 
-	--container-width: min(75rem, calc(100% - var(--space-md) * 2));
+	--container-width: min(75rem, calc(100% - var(--space-sm) * 2));
 
 	--main-box-shadow: 0px 12px 20px 1px rgb(0 0 0 / 0.2);
 	--secondary-box-shadow: 2px 2px 5px rgb(0 0 0/ 0.3);
@@ -235,6 +241,22 @@ body {
 	line-height: 1.2;
 }
 
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s ease;
+	z-index: 90;
+}
+
+body.menu-open::before {
+	opacity: 1;
+	pointer-events: auto;
+}
+
 p,
 div {
 	overflow-wrap: break-word; /* Bricht lange Wörter */
@@ -247,7 +269,7 @@ section {
 }
 
 .logo {
-	height: clamp(40px, 8vw, 60px);
+	height: clamp(50px, 8vw, 60px);
 }
 
 .primary-header {
@@ -274,6 +296,17 @@ section {
 	left: 0;
 	width: 100vw;
 	box-shadow: var(--main-box-shadow);
+	transform: scaleY(0);
+	transform-origin: top center;
+	opacity: 0;
+	pointer-events: none;
+	transition: transform 0.2s ease, opacity 0.1s ease;
+}
+
+.primary-navigation.is-open {
+	transform: scaleY(1);
+	opacity: 1;
+	pointer-events: auto;
 }
 
 .main-nav {
@@ -283,26 +316,56 @@ section {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	padding: 3em;
-	/* display: none; */
+	padding: 4em;
 }
 
-.main-nav::after {
+/* .main-nav::after {
 	content: '';
 	position: fixed;
 	inset: 0;
 	background-color: var(--clr-dark);
 	opacity: 0.5;
 	z-index: -1;
-}
+} */
 
 .hamburger-menu {
-	display: block;
-	background-color: transparent;
+	all: unset;
+	display: inline-block;
+	border: none;
+	background: none;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
 }
 
 .line {
-	background-color: var(--clr-light);
+	transition: translate 0.4s ease, rotate 0.4s ease, opacity 0ms 0.4ms;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.line__top,
+.line__bottom {
+	translate: 0 0;
+	rotate: 0deg;
+	transition-delay: 0.4s, 0s;
+}
+
+.hamburger-menu[aria-expanded='true'] .line__top {
+	translate: 0 30px;
+	rotate: 45deg;
+	transition-delay: 0s, 0.4s;
+}
+
+.hamburger-menu[aria-expanded='true'] .line__middle {
+	opacity: 0;
+}
+
+.hamburger-menu[aria-expanded='true'] .line__bottom {
+	translate: 0 -30px;
+	rotate: -45deg;
+	transition-delay: 0s, 0.4s;
 }
 
 @media (min-width: 48em) {
