@@ -12,6 +12,7 @@
 	--clr-accent: hsl(270, 50%, 40%);
 	--clr-accent-middle: hsl(270, 40%, 60%);
 	--clr-accent-light: hsl(270, 30%, 70%);
+	--clr-accent-extralight: hsl(270, 30%, 90%);
 	--clr-focus: hsl(110.6, 100%, 51%);
 
 	--ff-body: 'Roboto Flex', Arial, Helvetica, Verdana, sans-serif;
@@ -300,10 +301,12 @@ section {
 	transform-origin: top center;
 	opacity: 0;
 	pointer-events: none;
-	transition: transform 0.2s ease, opacity 0.1s ease;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+	overflow: hidden;
 }
 
 .primary-navigation.is-open {
+	transition: transform 0.3s ease, opacity 0.2s ease;
 	transform: scaleY(1);
 	opacity: 1;
 	pointer-events: auto;
@@ -319,14 +322,23 @@ section {
 	padding: 4em;
 }
 
-/* .main-nav::after {
-	content: '';
-	position: fixed;
-	inset: 0;
-	background-color: var(--clr-dark);
-	opacity: 0.5;
-	z-index: -1;
-} */
+.main-nav li {
+	padding: 1em;
+	transform: translateY(-50px);
+	opacity: 0;
+}
+
+.primary-navigation.is-open .main-nav li {
+	opacity: 1;
+	transition: transform 0.5s ease, opacity 0.5s ease;
+	transform: translateY(0);
+}
+
+.main-nav li:hover,
+.main-nav li:active {
+	font-weight: var(--fw-bold);
+	background-color: var(--clr-accent-extralight);
+}
 
 .hamburger-menu {
 	all: unset;
@@ -373,6 +385,9 @@ section {
 		background-color: var(--clr-dark);
 		position: static;
 		width: auto;
+		transform: scaleY(1);
+		opacity: 1;
+		pointer-events: auto;
 	}
 
 	.main-nav {
@@ -387,10 +402,6 @@ section {
 		font-weight: var(--fw-bold);
 		border-bottom: 3px solid var(--clr-light);
 		padding-bottom: var(--space-xs);
-	}
-
-	.main-nav::after {
-		display: none;
 	}
 
 	.hamburger-menu {
