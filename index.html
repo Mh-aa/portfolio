@@ -17,46 +17,15 @@
 				class="primary-header__container container"
 				id="primary-header"
 			>
-				<a href="#top"
-					><svg
-						xmlns="http://www.w3.org/2000/svg"
-						fill="none"
-						viewBox="0 0 180 54"
-						class="logo"
-					>
-						<g>
-							<path
-								fill="var(--clr-dark)"
-								stroke="var(--clr-accent)"
-								stroke-width="2"
-								d="M10.31 8.759H179v43.776H10.31z"
-								class="stroke3"
-							/>
-							<path
-								fill="var(--clr-dark)"
-								stroke="var(--clr-accent)"
-								stroke-width="2"
-								d="M5.655 4.879h168.69v43.776H5.655z"
-								class="stroke2"
-							/>
-							<path
-								fill="var(--clr-light)"
-								d="M170.69 45.776H0V0h170.69v45.776ZM122.458 7.992v22.27c0 3.725 1.863 5.587 5.587 5.587v-2.57c-1.738-.099-2.607-1.005-2.607-2.718V7.993h-2.98ZM13.438 9.856v25.696h3.129v-9.46h9.049c3.798 0 5.698-1.899 5.698-5.697v-4.842c0-3.799-1.9-5.697-5.698-5.697H13.438Zm28.374 6.33c-3.724 0-5.587 1.862-5.587 5.587v8.193c0 3.724 1.863 5.586 5.587 5.586h5.214c3.723 0 5.585-1.862 5.586-5.586v-8.193c0-3.724-1.863-5.586-5.586-5.586h-5.214Zm21.152 0c-2.358 0-3.973.745-4.842 2.235v17.13h2.98V19.65c.472-.57 1.229-.856 2.271-.856h4.805v-1.49l-1.49-1.116h-3.724Zm9.015-6.33v20.11c0 3.724 1.863 5.586 5.587 5.586h3.351l1.49-1.117v-1.49h-4.841c-1.738 0-2.608-.87-2.608-2.607V18.793h7.076v-2.606h-7.076V9.856h-2.98Zm20.32-1.863c-3.725 0-5.587 1.862-5.587 5.586v21.973h2.979V18.793h7.076v-2.606H89.69v-2.98c0-1.738.87-2.607 2.607-2.607h4.84V9.11L95.65 7.993h-3.352Zm13.849 8.194c-3.724 0-5.587 1.861-5.587 5.586v8.193c0 3.724 1.863 5.586 5.587 5.586h5.214c3.723 0 5.585-1.862 5.586-5.586v-8.193c0-3.724-1.863-5.586-5.586-5.586h-5.214Zm26.133 0v19.365h2.98V16.187h-2.98Zm14.236 0c-3.724 0-5.587 1.861-5.587 5.586v8.193c0 3.724 1.863 5.586 5.587 5.586h5.214c3.723 0 5.585-1.862 5.586-5.586v-8.193c0-3.724-1.862-5.586-5.586-5.586h-5.214Zm-99.491 2.606c1.737 0 2.606.869 2.606 2.607v8.938c0 1.738-.869 2.606-2.606 2.606h-5.214c-1.738 0-2.608-.868-2.608-2.606v-8.939c0-1.737.87-2.606 2.608-2.606h5.214Zm64.336 0c1.737 0 2.606.869 2.606 2.607v8.938c0 1.738-.869 2.606-2.606 2.606h-5.214c-1.738 0-2.608-.868-2.608-2.606v-8.939c0-1.737.87-2.606 2.608-2.606h5.214Zm40.369 0c1.737 0 2.606.869 2.606 2.607v8.938c0 1.738-.869 2.606-2.606 2.606h-5.214c-1.738 0-2.608-.868-2.608-2.606v-8.939c.001-1.737.87-2.606 2.608-2.606h5.214ZM25.654 12.686c1.688 0 2.532.844 2.532 2.532v5.512c0 1.688-.845 2.532-2.532 2.532h-9.087V12.686h9.087Zm106.479-3.613v3.5h3.276v-3.5h-3.276Z"
-							/>
-							<path
-								stroke="var(--clr-accent)"
-								stroke-width="2"
-								d="M1 1h168.69v43.776H1z"
-							/>
-						</g>
-					</svg>
+				<a href="#top" class="logo"
+					><img src="images/Logo.svg" alt="Logo" />
 				</a>
 				<button
 					class="hamburger-menu"
 					aria-controls="primary-navigation"
 					aria-expanded="false"
 				>
-					<svg class="hamburger" viewBox="0 0 100 100" width="40">
+					<svg viewBox="0 0 100 100" width="40">
 						<rect
 							class="line line__top"
 							width="80"
@@ -92,15 +61,17 @@
 					class="primary-navigation"
 				>
 					<ul class="main-nav">
-						<li><a href="#knowhow">Know How</a></li>
-						<li>
+						<li style="--i: 1"><a href="#knowhow">Know How</a></li>
+						<li style="--i: 2">
 							<!-- aria-current ist hier beispielhaft manuell gesetzt, später mit JS setzen und hier entfernen! -->
 							<a href="#projects" aria-current="location"
 								>Projekte</a
 							>
 						</li>
-						<li><a href="#about">Über mich</a></li>
-						<li><a href="#education">Weiterbildung</a></li>
+						<li style="--i: 3"><a href="#about">Über mich</a></li>
+						<li style="--i: 4">
+							<a href="#education">Weiterbildung</a>
+						</li>
 					</ul>
 				</nav>
 			</div>
