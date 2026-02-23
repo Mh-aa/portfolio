@@ -1,10 +1,10 @@
-/* Beim Design von mobile Nav: Die tabbaren Elemente müssen NUR innerhalb des Menüs sein, wenn es geöffnet ist! D.h. das muss mit JS so umgesetzt werden so lange der State vom Menü "open" ist, sonst kann der User durch die ganze Seite tabben während das Menü offen ist */
+/* TODO:Beim Design von mobile Nav: Die tabbaren Elemente müssen NUR innerhalb des Menüs sein, wenn es geöffnet ist! D.h. das muss mit JS so umgesetzt werden so lange der State vom Menü "open" ist, sonst kann der User durch die ganze Seite tabben während das Menü offen ist */
 
-/* Worttrennung noch Mal anschauen, ist bei Headings und in manchen Elementen unschön */
+/* TODO:Worttrennung noch Mal anschauen, ist bei Headings und in manchen Elementen unschön */
 
-/* Abstände im about me Bereich noch Mal anschauen */
+/* TODO:Abstände im about me Bereich noch Mal anschauen */
 
-/* Mobile Menu doch mit translateY bauen? Noch Mal schauen morgen */
+/*TODO: hero__stack-layout doch lieber mit flex? Glaube Grid ist nicht nötig */
 
 :root {
 	--clr-dark: hsl(0, 0%, 10%);
