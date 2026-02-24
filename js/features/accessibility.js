@@ -1,5 +1,5 @@
 'use strict';
-
+//TODO: Das hier entfernen, eigentlich brauchen wir es nicht
 export function initAccessibility() {
 	handleKeyboardFocusVisibility();
 }
@@ -35,6 +35,9 @@ function handleKeyboardFocusVisibility() {
 
 	window.addEventListener('hashchange', () => {
 		const targetId = location.hash.slice(1);
+
+		if (targetId === 'main-content') return;
+
 		const section = document.getElementById(targetId);
 		const firstH2 = section?.querySelector('h2');
 		if (!firstH2) return;

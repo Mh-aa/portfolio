@@ -59,6 +59,7 @@
 
 html {
 	scroll-behavior: smooth;
+	scroll-padding-top: 8rem;
 }
 
 ul,
@@ -264,8 +265,22 @@ div {
 	hyphens: auto;
 }
 
-section {
+/* section {
 	scroll-margin-top: 8rem;
+} */
+
+.skip-link {
+	position: absolute;
+	top: -100px;
+	left: 0;
+	background: var(--clr-light);
+	color: var(--clr-dark);
+	padding: 1em;
+	z-index: 200;
+}
+
+.skip-link:focus {
+	top: 0;
 }
 
 .primary-header {
