@@ -216,10 +216,15 @@ p {
 }
 
 .tags-wrapper,
-.links-wrapper,
-.icon-title-wrapper {
+.links-wrapper {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-sm);
+}
+
+.icon-title-wrapper {
+	display: flex;
 	align-items: center;
 	gap: var(--space-sm);
 }
@@ -603,6 +608,10 @@ div {
 	}
 }
 
+.know-how > h2:first-of-type {
+	text-align: center;
+}
+
 .skills-list {
 	display: flex;
 	flex-wrap: wrap;
@@ -611,11 +620,19 @@ div {
 
 .skill {
 	display: flex;
+	justify-content: center;
+	align-items: center;
 	gap: var(--space-sm);
 	background-color: var(--clr-dark);
 	color: var(--clr-light);
-	padding: 1em;
+	padding: 0.5em 1em;
 	border-radius: 15px;
+}
+
+.skill[data-inverted='true'] {
+	background-color: var(--clr-light);
+	color: var(--clr-dark);
+	border: 3px solid var(--clr-dark);
 }
 
 .projects {

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" viewBox="0 0 26 26">
+  <g class="spinner">
+    <circle cx="11.75" cy="2.75" r="2.75" fill="#1A1A1A" class="Ellipse 9"/>
+    <circle cx="11.5" cy="24.5" r="1.5" fill="#1A1A1A" class="Ellipse 12"/>
+    <circle cx="20.125" cy="20.125" r="3.125" fill="#1A1A1A" class="Ellipse 13"/>
+    <circle cx="2.875" cy="2.875" r="2.875" fill="#1A1A1A" class="Ellipse 19" transform="matrix(1 0 0 -1 17 9)"/>
+    <circle cx="2" cy="2" r="2" fill="#1A1A1A" class="Ellipse 16" transform="matrix(-1 0 0 1 6 19)"/>
+    <circle cx="2.5" cy="2.5" r="2.5" fill="#1A1A1A" class="Ellipse 20" transform="matrix(-1 0 0 1 7 4)"/>
+    <circle cx="23" cy="13" r="3" fill="#1A1A1A" class="Ellipse 10"/>
+    <circle cx="2.25" cy="13.25" r="2.25" fill="#1A1A1A" class="Ellipse 11"/>
+  </g>
+</svg>
