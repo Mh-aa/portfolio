@@ -484,6 +484,19 @@ div {
 	}
 }
 
+.svg-container {
+	justify-self: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	/* Die aspect-ratio funktioniert nur, wenn die Breite definiert ist. auto funktioniert in der Regel, kann aber abhängig vom Parent variieren.
+	Bei responsiven Layouts sorgt width: 100% dafür, dass der Container immer den verfügbaren Platz einnimmt, bevor max-width greift
+ */
+	width: 100%;
+	max-width: 504px;
+	aspect-ratio: 504 / 337;
+}
+
 /* Hero illustration styles and animation */
 
 .hero__illustration {

@@ -4,6 +4,7 @@
 /* Namespace Import macht den Code schlank (es müssen nicht einzelne Funktionen aus den modulen importiert werden, was unübersichtlich werden kann) und verhindert Namenskonflikte */
 import * as slider from './features/slider.js';
 import * as mobileMenu from './features/mobileMenu.js';
+import * as fetchSVG from './features/fetchSVG.js';
 
 /*TODO: Wenn ich meine fetch-Funktion für das SVG hinzufüge: error hier catchen und handlen. Also so:
 heroSvg.init().catch(console.error);
@@ -20,5 +21,6 @@ async function initApp() {
   }
 }*/
 
-slider.init();
 mobileMenu.init();
+fetchSVG.init().catch((err) => console.error('Failed to load asset', err));
+slider.init();
