@@ -1,14 +1,24 @@
 'use strict';
-import { initSlider } from './features/slider.js';
 /* import { initAccessibility } from './features/accessibility.js'; */
-import { initMobileMenu } from './features/mobileMenu.js';
 
-const init = function () {
-	document.addEventListener('DOMContentLoaded', () => {
-		/* initAccessibility(); */
-		initSlider();
-		initMobileMenu();
-	});
-};
+/* Namespace Import macht den Code schlank (es müssen nicht einzelne Funktionen aus den modulen importiert werden, was unübersichtlich werden kann) und verhindert Namenskonflikte */
+import * as slider from './features/slider.js';
+import * as mobileMenu from './features/mobileMenu.js';
 
-init();
+/*TODO: Wenn ich meine fetch-Funktion für das SVG hinzufüge: error hier catchen und handlen. Also so:
+heroSvg.init().catch(console.error);
+
+
+Wenn alles in einem großen try/catch-Block wäres, dann würden die anderen Funktionen übersprungen weil bei einem Fehler sofort der catch-Block ausgeführt wird:
+
+async function initApp() {
+  try {
+    await initHeroSvg(); // Fehler passiert hier
+    await initMobileNav(); // wird nicht mehr ausgeführt
+  } catch (err) {
+    console.error(err); // Code springt sofort hier hin
+  }
+}*/
+
+slider.init();
+mobileMenu.init();

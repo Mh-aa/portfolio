@@ -4,7 +4,7 @@ const prefersReducedMotion = window.matchMedia(
 	'(prefers-reduced-motion: reduce)'
 ).matches;
 
-export function initSlider() {
+export function init() {
 	const swiper = new Swiper('.card__wrapper', {
 		loop: false,
 		slidesPerView: 1,

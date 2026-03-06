@@ -2,9 +2,11 @@
 
 /* TODO:Worttrennung noch Mal anschauen, ist bei Headings und in manchen Elementen unschön */
 
-/* TODO:Abstände im about me Bereich noch Mal anschauen */
+/* TODO:Abstände im about me Bereich noch Mal anschauen, paddung bottom clapmen! */
 
 /*TODO: hero__stack-layout doch lieber mit flex? Glaube Grid ist nicht nötig */
+
+/* TODO: Paddings sind teilweise noch hardgecoded - Component paddings sollten gekapselt sein. Noch mal drüber schauen was man mit dem Header usw. macht */
 
 :root {
 	--clr-dark: hsl(0, 0%, 10%);
@@ -32,14 +34,32 @@
 	--fw-semibold: 600;
 	--fw-bold: 700;
 
-	--space-xs: 0.5rem;
-	--space-sm: 1rem;
-	--space-md: 2rem;
-	--space-lg: 5rem;
-	--space-xl: 10rem;
-	--space-xxl: 15rem;
+	/* Base 0.5 */
+	--space-1: 0.5rem;
+	--space-2: 1rem;
+	--space-3: 1.5rem;
+	--space-4: 2rem;
+	--space-5: 2.5rem;
+	--space-6: 3rem;
+	--space-8: 4rem;
+	--space-10: 5rem;
+	--space-12: 6rem;
+	--space-16: 8rem;
+	--space-20: 10rem;
+	--space-24: 12rem;
+	--space-30: 15rem;
 
-	--container-width: min(75rem, calc(100% - var(--space-sm) * 2));
+	/* Skill tag */
+	--skill-tag-padding-y: 0.5em;
+	--skill-tag-padding-x: 1em;
+
+	/* Tag */
+	--tag-padding: 0.75em;
+
+	--flow-space-sm: 1em;
+	--flow-space: 2em;
+
+	--container-width: min(75rem, calc(100% - var(--space-2) * 2));
 
 	--main-box-shadow: 0px 12px 20px 1px rgb(0 0 0 / 0.2);
 	--secondary-box-shadow: 2px 2px 5px rgb(0 0 0/ 0.3);
@@ -105,7 +125,6 @@ p {
 }
 
 /* Utility classes */
-
 .sr-only {
 	clip: rect(1px, 1px, 1px, 1px);
 	clip-path: inset(50%);
@@ -161,17 +180,17 @@ p {
 	font-size: var(--fs-body-lg);
 }
 
-.flow {
+/* .flow {
 	--flow-space: 2em;
-}
+} */
 
 .flow > * + * {
 	margin-top: var(--flow-space);
 }
 
-.flow-sm {
+/* .flow-sm {
 	--flow-space-sm: 1em;
-}
+} */
 
 .flow-sm > * + * {
 	margin-top: var(--flow-space-sm);
@@ -186,23 +205,23 @@ p {
 } */
 
 .mb-lg {
-	margin-bottom: clamp(2.5rem, calc(1.6rem + 4.5vw), var(--space-lg));
+	margin-bottom: clamp(2.5rem, calc(1.6rem + 4.5vw), var(--space-10));
 }
 
 .mb-xl {
-	margin-bottom: clamp(var(--space-lg), calc(3.2rem + 9vw), var(--space-xl));
+	margin-bottom: clamp(var(--space-10), calc(3.2rem + 9vw), var(--space-20));
 }
 
 .py-lg {
-	padding: clamp(2.5rem, calc(1.6rem + 4.5vw), var(--space-lg)) 0;
+	padding: clamp(2.5rem, calc(1.6rem + 4.5vw), var(--space-10)) 0;
 }
 
 .py-md {
-	padding: var(--space-md) 0;
+	padding: var(--space-4) 0;
 }
 
 .pb-xxl {
-	padding-bottom: clamp(var(--space-xl), calc(137px + 7vw), var(--space-xxl));
+	padding-bottom: clamp(var(--space-20), calc(137px + 7vw), var(--space-30));
 }
 
 /* .pt-xl {
@@ -220,18 +239,21 @@ p {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--space-sm);
+	gap: var(--space-2);
 }
 
 .icon-title-wrapper {
 	display: flex;
 	align-items: center;
-	gap: var(--space-sm);
+	gap: var(--space-2);
 }
 
 .tag {
+	background-color: var(--clr-dark);
+	color: var(--clr-light);
 	font-size: var(--fs-tag);
-	padding: 0.75em;
+	font-weight: var(--fw-bold);
+	padding: var(--tag-padding);
 	border-radius: 8px;
 	text-align: center;
 	vertical-align: middle;
@@ -301,7 +323,7 @@ div {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding-block: var(--space-sm);
+	padding-block: var(--space-2);
 }
 
 .logo {
@@ -332,7 +354,7 @@ div {
 }
 
 .main-nav {
-	gap: var(--space-md);
+	gap: var(--space-4);
 	color: var(--clr-dark);
 	display: flex;
 	flex-direction: column;
@@ -414,7 +436,7 @@ div {
 	.main-nav {
 		display: flex;
 		flex-direction: row;
-		gap: clamp(var(--space-sm), calc(0.6rem + 1.9vw), var(--space-md));
+		gap: clamp(var(--space-2), calc(0.6rem + 1.9vw), var(--space-4));
 		color: var(--clr-light);
 		padding: 0;
 	}
@@ -426,7 +448,7 @@ div {
 	.main-nav li:hover,
 	.main-nav li:active {
 		border-bottom: 3px solid var(--clr-light);
-		padding-bottom: var(--space-xs);
+		padding-bottom: var(--space-1);
 	}
 
 	.hamburger-menu {
@@ -438,13 +460,13 @@ div {
 .hero__stack-layout {
 	display: grid;
 	grid-template-rows: repeat(2, auto);
-	gap: 2rem;
+	gap: var(--space-4);
 }
 
 .hero {
 	display: grid;
 	grid-template-rows: repeat(2, auto);
-	gap: 2rem;
+	gap: var(--space-4);
 	position: relative;
 	min-height: 30vh;
 	overflow: hidden;
@@ -615,17 +637,17 @@ div {
 .skills-list {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--space-sm);
+	gap: var(--space-2);
 }
 
 .skill {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	gap: var(--space-sm);
+	gap: var(--space-2);
 	background-color: var(--clr-dark);
 	color: var(--clr-light);
-	padding: 0.5em 1em;
+	padding: var(--skill-tag-padding-y) var(--skill-tag-padding-x);
 	border-radius: 15px;
 }
 
@@ -640,16 +662,14 @@ div {
 	position: relative;
 }
 
+.projects__heading,
 .projects__text {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
 	text-align: center;
 }
 
 .cards-grid {
 	display: grid;
-	gap: var(--space-sm);
+	gap: var(--space-2);
 	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 	justify-content: center;
 }
@@ -660,6 +680,10 @@ div {
 	border-radius: 15px;
 	border: 2px solid transparent;
 	border-bottom: 12px solid var(--clr-dark);
+}
+
+.card > * + * {
+	margin-top: var(--flow-space-sm);
 }
 
 .card:hover {
@@ -686,14 +710,24 @@ div {
 
 .card__text-container {
 	/* Muss noch geclampt werden! */
-	padding: var(--space-sm);
+	padding: var(--space-2);
+}
+
+.card__text-container > * + * {
+	margin-top: var(--flow-space-sm);
+}
+
+.card__heading {
+	font-family: var(--ff-heading);
+	font-size: var(--fs-heading-lg);
+	font-weight: var(--fw-semibold);
 }
 
 .card__link {
 	text-transform: uppercase;
 	position: relative;
 	display: inline-block;
-	padding-left: var(--space-sm);
+	padding-left: var(--space-2);
 }
 
 .card__link:hover,
@@ -721,7 +755,7 @@ div {
 .about {
 	/* Für die  Positionierung des Wave-SVG */
 	position: relative;
-	padding: var(--space-md) 0 var(--space-xl) 0;
+	padding: var(--space-4) 0 var(--space-20) 0;
 }
 
 .about h2 {
@@ -731,7 +765,7 @@ div {
 .about__container {
 	display: grid;
 	grid-template-rows: repeat(2, auto);
-	gap: 2rem;
+	gap: var(--space-4);
 }
 
 @media (min-width: 50em) {
@@ -782,16 +816,16 @@ div {
 	/* Damit button:focus-visible nicht abgeschnitten wird */
 	overflow: visible;
 	/* Regelt den Abstand zu den Pagination-bullets */
-	padding-bottom: var(--space-sm);
+	padding-bottom: var(--space-2);
 }
 
 .card__wrapper {
 	width: 100%;
 	height: 100%;
 	/* Regelt den Abstand zu den Pagination-bullets */
-	margin-bottom: var(--space-sm);
-	padding-inline: min(2vw, var(--space-sm));
-	padding-block: var(--space-sm);
+	margin-bottom: var(--space-2);
+	padding-inline: min(2vw, var(--space-2));
+	padding-block: var(--space-2);
 	overflow: hidden;
 }
 
@@ -801,7 +835,7 @@ div {
 	grid-template-rows: repeat(2, auto);
 	justify-content: start;
 	align-items: center;
-	gap: var(--space-sm);
+	gap: var(--space-2);
 	border: 1px solid var(--clr-dark);
 	padding: min(5vw, 3em);
 	box-shadow: var(--secondary-box-shadow);
@@ -820,7 +854,7 @@ div {
 		grid-template-columns: repeat(2, 1fr);
 		justify-content: start;
 		align-items: center;
-		gap: var(--space-md);
+		gap: var(--space-4);
 	}
 }
 
@@ -893,13 +927,13 @@ div {
 .footer__nav {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-sm);
+	gap: var(--space-2);
 }
 
 @media (min-width: 50em) {
 	.footer__nav {
 		display: flex;
 		flex-direction: row;
-		gap: var(--space-md);
+		gap: var(--space-4);
 	}
 }
