@@ -22,5 +22,6 @@ async function initApp() {
 }*/
 
 mobileMenu.init();
+/* Zentrales Error-Handling damit Fehler im Modul nicht untergehen und man die Fehler aus vielen Modulen hier sammeln und handeln kann */
 fetchSVG.init().catch((err) => console.error('Failed to load asset', err));
 slider.init();
