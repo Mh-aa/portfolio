@@ -285,6 +285,11 @@ body.menu-open::before {
 	pointer-events: auto;
 }
 
+body.menu-open {
+	overflow: hidden;
+	height: 100vh;
+}
+
 p,
 div {
 	overflow-wrap: break-word; /* Bricht lange Wörter */
@@ -372,7 +377,7 @@ div {
 .primary-navigation.is-open .main-nav li {
 	--i: 0;
 	opacity: 1;
-	transition: transform 0.2s ease, opacity 0.1s ease;
+	transition: transform 0.1s ease, opacity 0.1s ease;
 	transform: translateY(0);
 	transition-delay: calc(var(--i) * 0.1s);
 }
