@@ -99,7 +99,8 @@ a:active {
 }
 
 :focus-visible,
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
 	outline: 3px solid var(--clr-focus);
 	-webkit-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
 	-moz-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
@@ -269,8 +270,7 @@ body {
 	line-height: 1.2;
 }
 
-body::before {
-	content: '';
+.overlay {
 	position: fixed;
 	inset: 0;
 	background: rgba(0, 0, 0, 0.5);
@@ -278,17 +278,25 @@ body::before {
 	pointer-events: none;
 	transition: opacity 0.3s ease;
 	z-index: 90;
+	width: 100vw;
+	height: 100vh;
 }
 
-body.menu-open::before {
+.overlay.menu-open {
 	opacity: 1;
 	pointer-events: auto;
 }
 
-body.menu-open {
-	overflow: hidden;
+.scroll-lock {
+	overflow: clip;
 	height: 100vh;
 }
+
+/* body.menu-open {
+	overflow: hidden;
+	height: 100vh;
+	touch-action: none;
+} */
 
 p,
 div {
