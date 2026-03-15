@@ -1,8 +1,4 @@
-/* TODO:Beim Design von mobile Nav: Die tabbaren Elemente müssen NUR innerhalb des Menüs sein, wenn es geöffnet ist! D.h. das muss mit JS so umgesetzt werden so lange der State vom Menü "open" ist, sonst kann der User durch die ganze Seite tabben während das Menü offen ist */
-
 /* TODO:Worttrennung noch Mal anschauen, ist bei Headings und in manchen Elementen unschön */
-
-/* TODO:Abstände im about me Bereich noch Mal anschauen, paddung bottom clapmen! */
 
 /*TODO: hero__stack-layout doch lieber mit flex? Glaube Grid ist nicht nötig */
 
@@ -266,8 +262,9 @@ body {
 	font-family: var(--ff-body);
 	font-weight: var(--fw-regular);
 	font-size: var(--fs-body);
+	font-optical-sizing: auto;
 	color: var(--clr-dark);
-	line-height: 1.2;
+	line-height: 1.42;
 }
 
 .overlay {
@@ -292,17 +289,15 @@ body {
 	height: 100vh;
 }
 
-/* body.menu-open {
-	overflow: hidden;
-	height: 100vh;
-	touch-action: none;
-} */
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
 
-p,
-div {
-	overflow-wrap: break-word; /* Bricht lange Wörter */
-	word-break: break-word; /* Alternativ für spezifische Fälle */
-	hyphens: auto;
+p {
+	hyphens: manual;
+	text-wrap: pretty;
 }
 
 /* section {
@@ -683,6 +678,10 @@ div {
 	border: 3px solid var(--clr-dark);
 }
 
+.skill__logo {
+	width: clamp(30px, calc(23px + 2vw), 50px);
+}
+
 .projects {
 	/* Für die  Positionierung des Wave-SVG */
 	position: relative;
@@ -695,52 +694,55 @@ div {
 
 .cards-grid {
 	display: grid;
-	gap: var(--space-2);
+	gap: var(--space-3);
 	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 	justify-content: center;
 }
 
 .card {
+	position: relative;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
 	box-shadow: var(--secondary-box-shadow);
 	border-bottom: 12px solid var(--clr-dark);
-	border-radius: 15px;
-	border: 2px solid transparent;
 	border-bottom: 12px solid var(--clr-dark);
-}
-
-.card > * + * {
-	margin-top: var(--flow-space-sm);
 }
 
 .card:hover {
-	border: 2px solid var(--clr-dark);
-	border-bottom: 12px solid var(--clr-dark);
+	outline: 2px solid var(--clr-dark);
 }
 
-/* Geht nur mit tabindex */
-.card:focus-visible {
-	outline: 3px solid var(--clr-focus);
-	-webkit-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
-	-moz-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
-	box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
+.card,
+.card__image-wrapper {
+	border-radius: 15px;
 }
 
 .card__image-wrapper {
-	border-radius: 15px;
+	height: var(--space-24);
 	overflow: hidden;
 }
 
 .card__image {
 	width: 100%;
+	object-fit: cover;
 }
 
-.card__text-container {
+.card__text-container,
+.card__elements-container {
 	/* Muss noch geclampt werden! */
 	padding: var(--space-2);
 }
 
-.card__text-container > * + * {
+.card__text-container > * + *,
+.card__elements-container > * + * {
 	margin-top: var(--flow-space-sm);
+}
+
+@media (min-width: 40em) {
+	.card__elements-container {
+		margin-top: auto;
+	}
 }
 
 .card__heading {
@@ -778,10 +780,49 @@ div {
 	border-left: 6px solid var(--clr-dark);
 }
 
+.blur {
+	filter: blur(0.5rem);
+}
+
+.wip-tag {
+	font-size: var(--fs-heading-md);
+	font-family: var(--ff-heading);
+	font-weight: var(--fw-semibold);
+	color: var(--clr-light);
+}
+
+.wip-tag {
+	--f: 0.4em; /* control the folded part */
+	--r: 0.8em; /* control the cutout */
+
+	position: absolute;
+	margin-top: 0;
+	right: 20px;
+	top: calc(-1 * var(--f));
+	padding-top: 0.5em;
+	padding-inline: 0.75em;
+	border: solid #0000;
+	border-width: 0 calc(2 * var(--f)) var(--r) 0;
+	background: radial-gradient(50% 100% at bottom, #0005 98%, #0000 101%) 100%
+		0 / calc(2 * var(--f)) var(--f) no-repeat border-box;
+	background-color: hsl(0, 0%, 20%);
+	border-radius: var(--f) var(--f) 0 0;
+	clip-path: polygon(
+		100% 0,
+		0 0,
+		0 calc(100% - var(--r)),
+		calc(50% - var(--f)) 100%,
+		calc(100% - 2 * var(--f)) calc(100% - var(--r)),
+		calc(100% - 2 * var(--f)) var(--f),
+		100% var(--f)
+	);
+}
+
 .about {
 	/* Für die  Positionierung des Wave-SVG */
 	position: relative;
-	padding: var(--space-4) 0 var(--space-20) 0;
+	padding: var(--space-4) 0
+		clamp(var(--space-12), calc(4rem + 7vw), var(--space-20)) 0;
 }
 
 .about h2 {
