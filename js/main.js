@@ -5,6 +5,7 @@
 import * as slider from './features/slider.js';
 import * as mobileMenu from './features/mobileMenu.js';
 import * as fetchSVG from './features/fetchSVG.js';
+import * as createProjectCard from './features/projects/createProjectCards.js';
 
 /*TODO: Wenn ich meine fetch-Funktion für das SVG hinzufüge: error hier catchen und handlen. Also so:
 heroSvg.init().catch(console.error);
@@ -24,4 +25,5 @@ async function initApp() {
 mobileMenu.init();
 /* Zentrales Error-Handling damit Fehler im Modul nicht untergehen und man die Fehler aus vielen Modulen hier sammeln und handeln kann */
 fetchSVG.init().catch((err) => console.error('Failed to load asset', err));
+createProjectCard.init();
 slider.init();

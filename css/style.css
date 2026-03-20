@@ -651,9 +651,9 @@ p {
 	}
 }
 
-.know-how > h2:first-of-type {
+/* .know-how > h2:first-of-type {
 	text-align: center;
-}
+} */
 
 .skills-list {
 	display: flex;
@@ -697,6 +697,7 @@ p {
 	gap: var(--space-3);
 	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 	justify-content: center;
+	margin-top: var(--flow-space);
 }
 
 .card {
@@ -728,21 +729,19 @@ p {
 	object-fit: cover;
 }
 
-.card__text-container,
-.card__elements-container {
+.card__content,
+.card__footer {
 	/* Muss noch geclampt werden! */
 	padding: var(--space-2);
 }
 
-.card__text-container > * + *,
-.card__elements-container > * + * {
-	margin-top: var(--flow-space-sm);
+.card__footer {
+	margin-top: auto;
 }
 
-@media (min-width: 40em) {
-	.card__elements-container {
-		margin-top: auto;
-	}
+.card__content > * + *,
+.card__footer > * + * {
+	margin-top: var(--flow-space-sm);
 }
 
 .card__heading {

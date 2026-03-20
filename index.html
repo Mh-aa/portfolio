@@ -281,6 +281,32 @@
 					</p>
 					<!-- Projektkarte ist hardgecodet, später mit Grid dynamisch erstellen -->
 					<div class="cards-grid">
+						<template id="project-card-template">
+							<div class="card">
+								<div class="card__image-wrapper">
+									<img src="" alt="" class="card__image" />
+								</div>
+								<div class="card__content">
+									<h2 class="card__heading"></h2>
+									<p></p>
+								</div>
+								<div class="card__footer">
+									<div class="links-wrapper">
+										<p>
+											<a href="" class="card__link"
+												>Live Demo</a
+											>
+										</p>
+										<p>
+											<a href="" class="card__link"
+												>Github Repository</a
+											>
+										</p>
+									</div>
+									<div class="tags-wrapper"></div>
+								</div>
+							</div>
+						</template>
 						<div class="card">
 							<div class="card__image-wrapper">
 								<img
@@ -291,7 +317,7 @@
 									class="card__image"
 								/>
 							</div>
-							<div class="card__text-container">
+							<div class="card__content">
 								<h2 class="card__heading">Tip App</h2>
 								<p>
 									Eine einfache Webanwendung zur schnellen
@@ -305,7 +331,7 @@
 									unterstützt die Nutzer bei der Dateneingabe.
 								</p>
 							</div>
-							<div class="card__elements-container">
+							<div class="card__footer">
 								<div class="links-wrapper">
 									<p>
 										<a href="" class="card__link"
@@ -335,14 +361,14 @@
 									class="card__image blur"
 								/>
 							</div>
-							<div class="card__text-container">
+							<div class="card__content">
 								<h2 class="card__heading">Tip App</h2>
 								<p>
 									Eine einfache Webanwendung zur schnellen
 									Berechnung von Trinkgeldern im Restaurant.
 								</p>
 							</div>
-							<div class="card__elements-container">
+							<div class="card__footer">
 								<div class="links-wrapper">
 									<p>
 										<a href="" class="card__link"
