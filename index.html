@@ -93,7 +93,7 @@
 		<div class="overlay" aria-hidden="true"></div>
 		<main id="main-content" tabindex="-1">
 			<section class="hero bg-clr-accent mb-lg py-lg">
-				<div class="hero__stack-layout container">
+				<div class="stack-layout stack-layout--lg container mb-lg">
 					<div class="hero__text flow-sm">
 						<h1 class="heading heading--xl fw-bold text-clr-light">
 							Frontend Development trifft visuelles Denken
@@ -280,7 +280,7 @@
 						entsprechenden Code im verlinkten GitHub-Repository.
 					</p>
 					<!-- Projektkarte ist hardgecodet, später mit Grid dynamisch erstellen -->
-					<div class="cards-grid">
+					<div class="cards-grid stack-layout stack-layout--md">
 						<template id="project-card-template">
 							<div class="card">
 								<div class="card__image-wrapper">
@@ -305,9 +305,10 @@
 									</div>
 									<div class="tags-wrapper"></div>
 								</div>
+								<div class="wip-tag"></div>
 							</div>
 						</template>
-						<div class="card">
+						<!-- 	<div class="card">
 							<div class="card__image-wrapper">
 								<img
 									src="images/project-img1-450x172.png"
@@ -388,7 +389,7 @@
 								</div>
 							</div>
 							<div class="wip-tag">WIP</div>
-						</div>
+						</div> -->
 					</div>
 				</div>
 				<svg
@@ -411,7 +412,7 @@
 					<h2 class="heading heading--xl fw-bold text-clr-light">
 						Über mich
 					</h2>
-					<div class="about__container">
+					<div class="stack-layout stack-layout--md">
 						<div class="about__image-wrapper">
 							<img
 								src="images/about-portrait-500x500.png"
@@ -628,13 +629,12 @@
 				<p>© Copyright  2026</p>
 				<nav aria-label="Footer-Navigation">
 					<ul class="footer__nav">
+						<!-- aria-current ist hier hardgecodet, damit ich es nicht vergesse. Muss dann mit JS gesetzt werdne, wenn man auf der jeweiligen Unterseite ist -->
 						<li>
-							<!-- aria-current ist hier hardgecodet, damit ich es nicht vergesse. Muss dann mit JS gesetzt werdne, wenn man auf der jeweiligen Unterseite ist -->
-							<a href="/impressum" aria-current="page"
-								>Impressum</a
+							<a href="/datenschutz" aria-current="page"
+								>Datenschutz</a
 							>
 						</li>
-						<li><a href="/datenschutz">Datenschutz</a></li>
 					</ul>
 				</nav>
 				<p>

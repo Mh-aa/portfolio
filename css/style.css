@@ -1,8 +1,6 @@
-/* TODO:Worttrennung noch Mal anschauen, ist bei Headings und in manchen Elementen unschön */
-
-/*TODO: hero__stack-layout doch lieber mit flex? Glaube Grid ist nicht nötig */
-
 /* TODO: Paddings sind teilweise noch hardgecoded - Component paddings sollten gekapselt sein. Noch mal drüber schauen was man mit dem Header usw. macht */
+
+/* TODO: Naming noch mal anschauen ob konsistent */
 
 :root {
 	--clr-dark: hsl(0, 0%, 10%);
@@ -267,6 +265,24 @@ body {
 	line-height: 1.42;
 }
 
+.stack-layout {
+	display: grid;
+	grid-template-rows: repeat(2, auto);
+	gap: var(--space-3);
+}
+
+@media (min-width: 50em) {
+	.stack-layout--md {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 65em) {
+	.stack-layout--lg {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
 .overlay {
 	position: fixed;
 	inset: 0;
@@ -317,6 +333,8 @@ p {
 .skip-link:focus {
 	top: 0;
 }
+
+/* Header and mobile menu styling */
 
 .primary-header {
 	position: sticky;
@@ -465,27 +483,27 @@ p {
 }
 
 /* Hero Layout */
-.hero__stack-layout {
+/* .hero__stack-layout {
 	display: grid;
 	grid-template-rows: repeat(2, auto);
-	gap: var(--space-4);
-}
+	gap: var(--space-3);
+} */
 
 .hero {
-	display: grid;
+	/* display: grid;
 	grid-template-rows: repeat(2, auto);
-	gap: var(--space-4);
+	gap: var(--space-3); */
 	position: relative;
 	min-height: 30vh;
-	overflow: hidden;
+	/* overflow: hidden; */
 }
 
 @media (min-width: 65em) {
-	.hero__stack-layout {
+	/* 	.hero__stack-layout {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		grid-template-rows: auto;
-	}
+	} */
 
 	.hero {
 		min-height: 60vh;
@@ -693,12 +711,27 @@ p {
 }
 
 .cards-grid {
+	/* display: grid;
+	grid-template-rows: repeat(2, auto);
+	gap: var(--space-3); */
+	margin-top: var(--flow-space);
+}
+
+/* @media (min-width: 50em) {
+	.cards-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-rows: auto;
+	}
+} */
+
+/* .cards-grid {
 	display: grid;
 	gap: var(--space-3);
 	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 	justify-content: center;
 	margin-top: var(--flow-space);
-}
+} */
 
 .card {
 	position: relative;
@@ -783,14 +816,14 @@ p {
 	filter: blur(0.5rem);
 }
 
-.wip-tag {
+.wip-true.wip-tag {
 	font-size: var(--fs-heading-md);
 	font-family: var(--ff-heading);
 	font-weight: var(--fw-semibold);
 	color: var(--clr-light);
 }
 
-.wip-tag {
+.wip-true.wip-tag {
 	--f: 0.4em; /* control the folded part */
 	--r: 0.8em; /* control the cutout */
 
@@ -828,10 +861,10 @@ p {
 	text-align: center;
 }
 
-.about__container {
+/* .about__container {
 	display: grid;
 	grid-template-rows: repeat(2, auto);
-	gap: var(--space-4);
+	gap: var(--space-3);
 }
 
 @media (min-width: 50em) {
@@ -839,13 +872,14 @@ p {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 	}
-}
+} */
 
 .about__image-wrapper {
 	border-right: 5px solid var(--clr-light);
 	border-radius: 15px;
 	overflow: hidden;
-	max-width: 31rem;
+	/* max-width: 31rem; */
+	max-width: calc(var(--space-30) * 2);
 	justify-self: center;
 }
 
