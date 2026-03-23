@@ -1,11 +1,10 @@
 'use strict';
 
-let scrollPosition = 0;
-
 function mobileMenuFunctionality() {
 	const hamburgerMenuBtn = document.querySelector('.hamburger-menu');
 	const menu = document.querySelector('.primary-navigation');
 	const overlay = document.querySelector('.overlay');
+	let scrollPosition = 0;
 
 	if (!hamburgerMenuBtn || !menu || !overlay) return;
 
@@ -15,12 +14,12 @@ function mobileMenuFunctionality() {
 	function handleViewportChange(e) {
 		if (e.matches) {
 			menu.setAttribute('aria-hidden', true);
-			menu.toggleAttribute('inert', true);
+			menu.setAttribute('inert', '');
 		} else {
-			menu.setAttribute('aria-hidden', false);
-			menu.toggleAttribute('inert', false);
 			// Beim skalieren des mobile Windows muss das mobile Menü standardmässig geschlossen werden, sollte es noch geöffnet sein:
 			setMenuState(false);
+			menu.setAttribute('aria-hidden', false);
+			menu.removeAttribute('inert');
 		}
 	}
 	// Listener:
@@ -92,6 +91,9 @@ function mobileMenuFunctionality() {
 	});
 
 	menu.addEventListener('click', function (e) {
+		// Dieses Verhalten vom mobile Menü, darf nur im mobile State passieren, da dort das Menü beim Klick auf den Link schließt und dann aria-hidden=true und inert gesetzt wird. Das darf im Desktop View nicht passieren, deswegen ein Mal matchmedia abfragen:
+		if (!mobileQuery.matches) return;
+
 		const link = e.target.closest('.main-nav__link');
 		if (!link) return;
 		hamburgerMenuBtn.focus();
