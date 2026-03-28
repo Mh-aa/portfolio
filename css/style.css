@@ -95,11 +95,12 @@ a:active {
 :focus-visible,
 a:focus-visible,
 button:focus-visible {
-	outline: 3px solid var(--clr-focus);
-	-webkit-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
-	-moz-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
-	box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
-	outline-offset: 2px;
+	outline: 1px solid var(--clr-dark);
+	border-radius: 5px;
+	-webkit-box-shadow: 0px 0px 6px 8px rgba(45, 255, 196, 0.9);
+	-moz-box-shadow: 0px 0px 6px 8px rgba(45, 255, 196, 0.9);
+	box-shadow: 0px 0px 6px 8px rgba(45, 255, 196, 0.9);
+	outline-offset: 3px;
 }
 
 /* img Reset */
@@ -175,17 +176,9 @@ p {
 	font-size: var(--fs-body-lg);
 }
 
-/* .flow {
-	--flow-space: 2em;
-} */
-
 .flow > * + * {
 	margin-top: var(--flow-space);
 }
-
-/* .flow-sm {
-	--flow-space-sm: 1em;
-} */
 
 .flow-sm > * + * {
 	margin-top: var(--flow-space-sm);
@@ -255,16 +248,6 @@ p {
 	width: fit-content;
 }
 
-/* General styling */
-body {
-	font-family: var(--ff-body);
-	font-weight: var(--fw-regular);
-	font-size: var(--fs-body);
-	font-optical-sizing: auto;
-	color: var(--clr-dark);
-	line-height: 1.42;
-}
-
 .stack-layout {
 	display: grid;
 	grid-template-rows: repeat(2, auto);
@@ -283,6 +266,32 @@ body {
 	}
 }
 
+.scroll-lock {
+	overflow: hidden;
+	height: 100vh;
+}
+
+/* General styling */
+body {
+	font-family: var(--ff-body);
+	font-weight: var(--fw-regular);
+	font-size: var(--fs-body);
+	font-optical-sizing: auto;
+	color: var(--clr-dark);
+	line-height: 1.42;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
+p {
+	hyphens: manual;
+	text-wrap: pretty;
+}
+
 .overlay {
 	position: fixed;
 	inset: 0;
@@ -299,26 +308,6 @@ body {
 	opacity: 1;
 	pointer-events: auto;
 }
-
-.scroll-lock {
-	overflow: clip;
-	height: 100vh;
-}
-
-h1,
-h2,
-h3 {
-	text-wrap: balance;
-}
-
-p {
-	hyphens: manual;
-	text-wrap: pretty;
-}
-
-/* section {
-	scroll-margin-top: 8rem;
-} */
 
 .skip-link {
 	position: absolute;
@@ -395,17 +384,17 @@ p {
 	opacity: 0;
 }
 
+.main-nav a:hover,
+.main-nav a:active {
+	font-weight: var(--fw-bold);
+}
+
 .primary-navigation.is-open .main-nav a {
 	--i: 0;
 	opacity: 1;
 	transition: transform 0.1s ease, opacity 0.1s ease;
 	transform: translateY(0);
 	transition-delay: calc(var(--i) * 0.1s);
-}
-
-.main-nav a:hover,
-.main-nav a:active {
-	font-weight: var(--fw-bold);
 }
 
 .hamburger-menu {
@@ -484,28 +473,13 @@ p {
 }
 
 /* Hero Layout */
-/* .hero__stack-layout {
-	display: grid;
-	grid-template-rows: repeat(2, auto);
-	gap: var(--space-3);
-} */
 
 .hero {
-	/* display: grid;
-	grid-template-rows: repeat(2, auto);
-	gap: var(--space-3); */
 	position: relative;
 	min-height: 30vh;
-	/* overflow: hidden; */
 }
 
 @media (min-width: 65em) {
-	/* 	.hero__stack-layout {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		grid-template-rows: auto;
-	} */
-
 	.hero {
 		min-height: 60vh;
 	}
@@ -670,10 +644,6 @@ p {
 	}
 }
 
-/* .know-how > h2:first-of-type {
-	text-align: center;
-} */
-
 .skills-list {
 	display: flex;
 	flex-wrap: wrap;
@@ -712,27 +682,8 @@ p {
 }
 
 .cards-grid {
-	/* display: grid;
-	grid-template-rows: repeat(2, auto);
-	gap: var(--space-3); */
 	margin-top: var(--flow-space);
 }
-
-/* @media (min-width: 50em) {
-	.cards-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		grid-template-rows: auto;
-	}
-} */
-
-/* .cards-grid {
-	display: grid;
-	gap: var(--space-3);
-	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-	justify-content: center;
-	margin-top: var(--flow-space);
-} */
 
 .card {
 	position: relative;
@@ -862,24 +813,10 @@ p {
 	text-align: center;
 }
 
-/* .about__container {
-	display: grid;
-	grid-template-rows: repeat(2, auto);
-	gap: var(--space-3);
-}
-
-@media (min-width: 50em) {
-	.about__container {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-	}
-} */
-
 .about__image-wrapper {
 	border-right: 5px solid var(--clr-light);
 	border-radius: 15px;
 	overflow: hidden;
-	/* max-width: 31rem; */
 	max-width: calc(var(--space-30) * 2);
 	justify-self: center;
 }
@@ -942,14 +879,6 @@ p {
 	box-shadow: var(--secondary-box-shadow);
 }
 
-/* Geht nur mit tabindex */
-.swiper__card:focus-visible {
-	outline: 3px solid var(--clr-focus);
-	-webkit-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
-	-moz-box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
-	box-shadow: 0px 0px 8px 6px rgba(45, 255, 196, 0.9);
-}
-
 @media (min-width: 50em) {
 	.swiper__card {
 		grid-template-columns: repeat(2, 1fr);
@@ -972,7 +901,7 @@ p {
 }
 
 .swiper-slide:hover {
-	border: 2px solid var(--clr-dark);
+	outline: 2px solid var(--clr-dark);
 }
 
 .swiper-button-next,
@@ -1002,12 +931,6 @@ p {
 .swiper-pagination-bullet-active {
 	background-color: var(--clr-accent);
 }
-
-/* Fürs Fokussieren wenn man mit der Tastatur tabbt */
-/* a:focus-visible {
-  outline: 3px solid #005fcc;
-  outline-offset: 4px;
-} */
 
 /* aria-current styling */
 /* a[aria-current] {

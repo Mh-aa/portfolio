@@ -25,10 +25,26 @@ async function initApp() {
   }
 }*/
 
-mobileMenu.init();
-scrollActiveNav.init();
-/* Zentrales Error-Handling damit Fehler im Modul nicht untergehen und man die Fehler aus vielen Modulen hier sammeln und handeln kann */
-fetchSVG.init().catch((err) => console.error('Failed to load asset', err));
-createProjectCard.init();
-createSwiperSlide.init();
-slider.init();
+/* Robustere main: */
+
+function safeInit(name, func) {
+	try {
+		const result = func();
+		if (result instanceof Promise) {
+			result.catch((err) => console.error(`${name} failed:`, err));
+		}
+	} catch (err) {
+		console.error(`${name} failed:`, err);
+	}
+}
+
+const modules = [
+	['mobileMenu', mobileMenu.init],
+	['scrollActiveNav', scrollActiveNav.init],
+	['fetchSVG', fetchSVG.init],
+	['createProjectCard', createProjectCard.init],
+	['createSwiperSlide', createSwiperSlide.init],
+	['slider', slider.init],
+];
+
+modules.forEach(([name, init]) => safeInit(name, init));
