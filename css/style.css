@@ -369,7 +369,6 @@ p {
 	opacity: 0;
 	pointer-events: none;
 	transition: transform 0.2s ease, opacity 0.1s ease;
-	overflow: hidden;
 }
 
 .primary-navigation.is-open {
@@ -389,13 +388,14 @@ p {
 	padding: 4em;
 }
 
-.main-nav li {
-	padding: 1em;
+.main-nav a {
+	display: inline-block;
+	padding: var(--space-1);
 	transform: translateY(-50px);
 	opacity: 0;
 }
 
-.primary-navigation.is-open .main-nav li {
+.primary-navigation.is-open .main-nav a {
 	--i: 0;
 	opacity: 1;
 	transition: transform 0.1s ease, opacity 0.1s ease;
@@ -403,8 +403,8 @@ p {
 	transition-delay: calc(var(--i) * 0.1s);
 }
 
-.main-nav li:hover,
-.main-nav li:active {
+.main-nav a:hover,
+.main-nav a:active {
 	font-weight: var(--fw-bold);
 }
 
@@ -467,12 +467,13 @@ p {
 		padding: 0;
 	}
 
-	.main-nav li {
+	.main-nav a {
 		transform: none;
 		opacity: 1;
 	}
-	.main-nav li:hover,
-	.main-nav li:active {
+
+	.main-nav a:hover,
+	.main-nav a.active {
 		border-bottom: 3px solid var(--clr-light);
 		padding-bottom: var(--space-1);
 	}

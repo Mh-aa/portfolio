@@ -28,8 +28,7 @@ async function fetchSVG(timeout = 5000) {
 		clearTimeout(timer);
 	}
 }
-
-export async function lazyLoaderHeroSVG() {
+async function lazyLoaderHeroSVG() {
 	/* Die Initiierung des IntersectionObservers muss in einem Promise stattfinden, das pending ist, bis das SVG gefetcht wurde und darf erst dann resolved werden! Oder eben rejected, wenn aus der ersten Funktion ein Error kam. Ansonsten können wir die Error aus den async Functions nicht an die main weiterleiten - das Promise aus lazyLoaderHeroSVG resolved sonst direkt, sobald der Observer initiiert wurde, wird an die main weitergereicht und alle anderen Error bleiben hier im Module stecken. */
 	return new Promise((resolve, reject) => {
 		/* Zur Sicherheit noch Mal checken oder Container wirklich existiert, damit der Code nicht crasht falls die Variable null ist */
@@ -39,25 +38,32 @@ export async function lazyLoaderHeroSVG() {
 		/* Da der Setup des IntersectionObserver nun ein Promise ist, muss hier im guard auch ein Promise resolved werden: */
 		if (!svgContainer) return Promise.resolve();
 
+		async function observerCallback(entries, observer) {
+			/* Direkt destructuring, weil es nur einen entry gibt */
+			const [entry] = entries;
+			/* Falls isIntersecting = false ist, early return */
+			if (!entry.isIntersecting) return;
+			/* Await NUR mit try/catch Block und error handling! */
+			try {
+				await fetchSVG();
+				resolve();
+			} catch (err) {
+				if (fallback) fallback.hidden = false;
+				reject(err);
+			} finally {
+				/* Egal ob fullfilled oder rejected, das target muss IMMER unobserved werden: */
+				observer.unobserve(entry.target);
+			}
+		}
+
+		const observerOptions = {
+			root: null,
+			threshold: 0.5,
+		};
+
 		const observer = new IntersectionObserver(
-			async (entries, observer) => {
-				/* Direkt destructuring, weil es nur einen entry gibt */
-				const [entry] = entries;
-				/* Falls isIntersecting = false ist, early return */
-				if (!entry.isIntersecting) return;
-				/* Await NUR mit try/catch Block und error handling! */
-				try {
-					await fetchSVG();
-					resolve();
-				} catch (err) {
-					if (fallback) fallback.hidden = false;
-					reject(err);
-				} finally {
-					/* Egal ob fullfilled oder rejected, das target muss IMMER unobserved werden: */
-					observer.unobserve(entry.target);
-				}
-			},
-			{ root: null, threshold: 0.5 }
+			observerCallback,
+			observerOptions
 		);
 
 		observer.observe(svgContainer);
