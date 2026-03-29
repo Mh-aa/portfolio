@@ -7,6 +7,7 @@ import * as mobileMenu from './features/mobileMenu.js';
 import * as scrollActiveNav from './features/scrollActiveNav.js';
 import * as fetchSVG from './features/fetchSVG.js';
 import * as createProjectCard from './features/projects/createProjectCards.js';
+import * as lazyLoadingImgs from './features/lazyLoading.js';
 import * as createSwiperSlide from './features/education/createSwiperSlides.js';
 import * as slider from './features/slider.js';
 
@@ -43,6 +44,7 @@ const modules = [
 	['scrollActiveNav', scrollActiveNav.init],
 	['fetchSVG', fetchSVG.init],
 	['createProjectCard', createProjectCard.init],
+	['lazyLoadingImgs', lazyLoadingImgs.init],
 	['createSwiperSlide', createSwiperSlide.init],
 	['slider', slider.init],
 ];

@@ -693,18 +693,15 @@ p {
 	box-shadow: var(--secondary-box-shadow);
 	border-bottom: 12px solid var(--clr-dark);
 	border-bottom: 12px solid var(--clr-dark);
+	border-radius: 15px;
 }
 
 .card:hover {
 	outline: 2px solid var(--clr-dark);
 }
 
-.card,
 .card__image-wrapper {
-	border-radius: 15px;
-}
-
-.card__image-wrapper {
+	border-radius: 15px 15px 0 0;
 	height: var(--space-24);
 	overflow: hidden;
 }
@@ -718,6 +715,10 @@ p {
 .card__footer {
 	/* Muss noch geclampt werden! */
 	padding: var(--space-2);
+}
+
+.card__content {
+	margin-top: var(--space-2);
 }
 
 .card__footer {
