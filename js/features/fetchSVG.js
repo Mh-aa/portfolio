@@ -46,6 +46,16 @@ async function lazyLoaderHeroSVG() {
 			/* Await NUR mit try/catch Block und error handling! */
 			try {
 				await fetchSVG();
+
+				if (window.sessionStorage.getItem('animated') === null) {
+					const elements = document.querySelectorAll(
+						'.hero__illustration, .plant, .mug, .HTML-tag, .CSS-tag, .JS-tag'
+					);
+					elements.forEach((el) => el.classList.add('animate'));
+
+					window.sessionStorage.setItem('animated', 1);
+				}
+
 				resolve();
 			} catch (err) {
 				if (fallback) fallback.hidden = false;

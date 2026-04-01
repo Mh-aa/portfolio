@@ -2,7 +2,6 @@
 
 function lazyLoadingImgs() {
 	const imgTargets = document.querySelectorAll('.lazy');
-	console.log(imgTargets);
 
 	const observerOptions = {
 		root: null,

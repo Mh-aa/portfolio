@@ -500,7 +500,7 @@ p {
 
 /* Hero illustration styles and animation */
 
-.hero__illustration {
+.hero__illustration.animate {
 	justify-self: center;
 	stroke-dasharray: 2284;
 	stroke-dashoffset: 2284;
@@ -513,14 +513,14 @@ p {
 	}
 }
 
-.slide-in-left,
-.slide-in-top {
+.slide-in-left.animate,
+.slide-in-top.animate {
 	opacity: 0;
 	transform: translateX(200px);
 	animation: slideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.slide-in-top {
+.slide-in-top.animate {
 	transform: translateY(-200px);
 }
 
@@ -531,7 +531,7 @@ p {
 	}
 }
 
-.pop-in {
+.pop-in.animate {
 	opacity: 0;
 	transform: scale(0);
 	transform-origin: center;
@@ -539,13 +539,13 @@ p {
 	animation: popIn 0.6s cubic-bezier(0.75, 0.02, 0.33, 0.99) forwards;
 }
 
-.HTML-tag {
+.HTML-tag.animate {
 	animation-delay: 0.6s;
 }
-.CSS-tag {
+.CSS-tag.animate {
 	animation-delay: 1s;
 }
-.JS-tag {
+.JS-tag.animate {
 	animation-delay: 1.4s;
 }
 
