@@ -1,9 +1,8 @@
 'use strict';
 
 function lazyLoadingImgs() {
-	const imgTargets = document.querySelectorAll(
-		'img.card__image:not([data-img-blur="true"])'
-	);
+	const imgTargets = document.querySelectorAll('.lazy');
+	console.log(imgTargets);
 
 	const observerOptions = {
 		root: null,
@@ -18,7 +17,7 @@ function lazyLoadingImgs() {
 			entry.target.src = entry.target.dataset.imgSrc;
 
 			entry.target.addEventListener('load', function () {
-				entry.target.classList.remove('blur');
+				entry.target.classList.remove('lazy');
 				observer.unobserve(entry.target);
 			});
 		});

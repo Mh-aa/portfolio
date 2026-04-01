@@ -765,7 +765,8 @@ p {
 	border-left: 6px solid var(--clr-dark);
 }
 
-.blur {
+.blur,
+.lazy {
 	filter: blur(0.5rem);
 }
 

@@ -10,6 +10,5 @@ export const projects = [
 		repoLink: '',
 		tags: ['Vanilla Javascript', 'Vanilla CSS', 'Regex'],
 		isWIP: true,
-		dataImgBlur: true,
 	},
 ];

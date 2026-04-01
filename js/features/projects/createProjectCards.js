@@ -12,20 +12,11 @@ function createProjectCard() {
 	projects.forEach((project) => {
 		/* Klont nur den Content des templates, nicht das template selber. D.h. dass die ID, die wir dem template gegeben haben NICHT geklont und NICHT mehrfach ins HTML eingefügt wird */
 		const card = cardTemplate.content.cloneNode(true);
+		const cardImg = card.querySelector('.card__image');
 
-		card.querySelector('.card__image').src = project.imgPath;
-		card.querySelector('.card__image').alt = project.imgAlt;
-		card.querySelector('.card__image').setAttribute(
-			'data-img-src',
-			`${project.dataImgSrc}`
-		);
-
-		if (project.dataImgBlur === true) {
-			card.querySelector('.card__image').setAttribute(
-				'data-img-blur',
-				'true'
-			);
-		}
+		cardImg.src = project.imgPath;
+		cardImg.alt = project.imgAlt;
+		cardImg.setAttribute('data-img-src', `${project.dataImgSrc}`);
 
 		card.querySelector('.card__heading').textContent = project.title;
 		card.querySelector('p').innerHTML = project.description;
@@ -43,7 +34,9 @@ function createProjectCard() {
 			const badge = card.querySelector('.wip-tag');
 			badge.textContent = 'WIP';
 			badge.classList.add('wip-true');
-			card.querySelector('.card__image').classList.add('blur');
+			cardImg.classList.add('blur');
+		} else {
+			cardImg.classList.add('lazy');
 		}
 
 		grid.insertBefore(card, firstCard);
