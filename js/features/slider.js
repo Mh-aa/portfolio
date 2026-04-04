@@ -6,7 +6,7 @@ const prefersReducedMotion = window.matchMedia(
 
 function slider() {
 	const swiper = new Swiper('.card__wrapper', {
-		loop: false,
+		loop: true,
 		slidesPerView: 1,
 		slidesPerGroup: 1,
 		spaceBetween: 24,
@@ -17,6 +17,10 @@ function slider() {
 		observeParents: true,
 
 		speed: prefersReducedMotion ? 0 : 300,
+
+		lazy: {
+			loadPrevNext: true,
+		},
 
 		keyboard: {
 			enabled: true,

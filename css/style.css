@@ -667,7 +667,8 @@ p {
 	border: 3px solid var(--clr-dark);
 }
 
-.skill__logo {
+.skill__logo,
+.spinner__logo {
 	width: clamp(30px, calc(23px + 2vw), 50px);
 }
 
@@ -857,6 +858,7 @@ p {
 	overflow: visible;
 	/* Regelt den Abstand zu den Pagination-bullets */
 	padding-bottom: var(--space-2);
+	height: 100%;
 }
 
 .card__wrapper {
@@ -869,28 +871,23 @@ p {
 	overflow: hidden;
 }
 
-.swiper__card {
+.swiper-slide {
+	/* Damit alle Slides mobile gleich hoch sind: */
+	height: auto;
+}
+
+.swiper-card {
 	border-radius: 15px;
-	display: grid;
-	grid-template-rows: repeat(2, auto);
+	display: flex;
+	flex-direction: column;
 	justify-content: start;
-	align-items: center;
 	gap: var(--space-2);
 	border: 1px solid var(--clr-dark);
 	padding: min(5vw, 3em);
 	box-shadow: var(--secondary-box-shadow);
 }
 
-@media (min-width: 50em) {
-	.swiper__card {
-		grid-template-columns: repeat(2, 1fr);
-		justify-content: start;
-		align-items: center;
-		gap: var(--space-4);
-	}
-}
-
-.swiper__card ul {
+.swiper-card ul {
 	list-style: disc;
 	padding-left: 1em;
 }
@@ -900,6 +897,19 @@ p {
 	aspect-ratio: 4 / 3;
 	object-fit: cover;
 	border-radius: 15px;
+}
+
+@media (min-width: 50em) {
+	.swiper-card {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		align-items: center;
+		gap: var(--space-4);
+	}
+}
+
+.swiper-card__footer {
+	margin-top: auto;
 }
 
 .swiper-slide:hover {

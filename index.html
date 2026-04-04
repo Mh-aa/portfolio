@@ -14,10 +14,7 @@
 	<body>
 		<a href="#main-content" class="skip-link"> Zum Hauptinhalt springen </a>
 		<header class="primary-header bg-clr-dark">
-			<div
-				class="primary-header__container container"
-				id="primary-header"
-			>
+			<div class="primary-header__container container">
 				<a href="#top" class="logo"
 					><img src="images/Logo.svg" alt="Logo" />
 				</a>
@@ -245,7 +242,7 @@
 								alt="Spinner icon"
 								width="50"
 								height="50"
-								class="skill__logo"
+								class="spinner__logo"
 						/></span>
 						<h2 class="heading heading--lg fw-semibold">
 							Currently Learning
@@ -491,15 +488,16 @@
 					<div class="card__wrapper">
 						<ul class="card__list swiper-wrapper">
 							<template id="swiper-card-template"
-								><li class="swiper__card swiper-slide">
+								><li class="swiper-card swiper-slide">
 									<img
 										src=""
 										alt=""
 										width="520"
 										height="387"
 										class="swiper-card__image"
+										loading="lazy"
 									/>
-									<div class="flow-sm">
+									<div class="swiper-card__content flow-sm">
 										<p class="fw-semibold"></p>
 										<div class="icon-title-wrapper">
 											<span
@@ -519,20 +517,29 @@
 										<div class="tags-wrapper"></div>
 									</div></li
 							></template>
-							<li class="swiper__card swiper-slide">
+							<li class="swiper-card swiper-slide">
 								<img
-									src="images/certificate1-520x387.png"
+									src="images/certificate-img1-lazy.png"
+									data-img-src="images/certificate-img1-800x595.png"
 									alt="Zertifikat: Datenstrukturen und Algorithmen von Udemy"
 									width="520"
 									height="387"
+									class="swiper-card__image lazy"
 								/>
 								<div class="flow-sm">
 									<p class="fw-semibold">
-										Dieser Kurs zu den gängisten
-										Daten&shy;strukturen und Algorithmen hat
-										mir programatische Grundlagen und
-										algorithmisches Denken in vielen
-										Coding-Challenges vermittelt.
+										In diesem Kurs habe ich gelernt,
+										grundlegende und fortgeschrittene
+										Algorithmen sowie Datenstrukturen in
+										JavaScript zu verstehen und anzuwenden.
+										Dazu gehören unter anderem Arrays,
+										Objekte, Linked Lists, Stacks, Queues,
+										Trees und Graphen sowie gängige
+										Problemlösungs&shy;strategien. Darüber
+										hinaus habe ich gelernt, die Effizienz
+										von Code mithilfe von Zeit- und
+										Speicherkomplexität zu analysieren und
+										zu optimieren.
 									</p>
 									<div class="icon-title-wrapper">
 										<span

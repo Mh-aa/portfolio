@@ -10,9 +10,12 @@ function createSwiperSlide() {
 
 	certificates.forEach((certificate) => {
 		const card = cardTemplate.content.cloneNode(true);
+		const cardImg = card.querySelector('.swiper-card__image');
 
-		card.querySelector('.swiper-card__image').src = certificate.imgPath;
-		card.querySelector('.swiper-card__image').alt = certificate.imgAlt;
+		cardImg.src = certificate.imgPath;
+		cardImg.alt = certificate.imgAlt;
+		cardImg.setAttribute('srcset', `${certificate.imgSrcSet}`);
+
 		card.querySelector('p').innerHTML = certificate.description;
 
 		const list = card.querySelector('ul');
