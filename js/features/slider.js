@@ -7,9 +7,9 @@ const prefersReducedMotion = window.matchMedia(
 function slider() {
 	const swiper = new Swiper('.card__wrapper', {
 		loop: true,
-		slidesPerView: 1,
+		/* slidesPerView: 2, */
 		slidesPerGroup: 1,
-		spaceBetween: 24,
+		/* spaceBetween: 24, */
 		/* autoHeight: true, */
 		initialSlide: 0,
 		grabCursor: true,
@@ -43,6 +43,17 @@ function slider() {
 			prevSlideMessage: 'Vorheriges Zertifikat',
 			nextSlideMessage: 'Nächstes Zertifikat',
 			slideLabelMessage: '{{index}} von {{slidesLength}} Zertifikaten',
+		},
+
+		breakpoints: {
+			320: {
+				slidesPerView: 1,
+				spaceBetween: 20,
+			},
+			800: {
+				slidesPerView: 2,
+				spaceBetween: 24,
+			},
 		},
 	});
 

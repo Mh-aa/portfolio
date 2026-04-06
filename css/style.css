@@ -226,7 +226,7 @@ p {
 .links-wrapper {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
+	justify-content: flex-start;
 	gap: var(--space-2);
 }
 
@@ -872,7 +872,7 @@ p {
 }
 
 .swiper-slide {
-	/* Damit alle Slides mobile gleich hoch sind: */
+	/* Damit alle Slides gleich hoch sind: */
 	height: auto;
 }
 
@@ -881,15 +881,10 @@ p {
 	display: flex;
 	flex-direction: column;
 	justify-content: start;
-	gap: var(--space-2);
+	align-items: start;
 	border: 1px solid var(--clr-dark);
-	padding: min(5vw, 3em);
 	box-shadow: var(--secondary-box-shadow);
-}
-
-.swiper-card ul {
-	list-style: disc;
-	padding-left: 1em;
+	padding-bottom: clamp(2rem, calc(1rem + 1.8vw), 3rem);
 }
 
 .swiper-card__image {
@@ -897,15 +892,18 @@ p {
 	aspect-ratio: 4 / 3;
 	object-fit: cover;
 	border-radius: 15px;
+	align-self: center;
 }
 
-@media (min-width: 50em) {
-	.swiper-card {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		align-items: center;
-		gap: var(--space-4);
-	}
+.swiper-card ul {
+	list-style: disc;
+	padding-left: 1em;
+}
+
+.swiper-card__content,
+.swiper-card__footer {
+	padding-top: var(--space-2);
+	padding-inline: clamp(2rem, calc(1rem + 1.8vw), 3rem);
 }
 
 .swiper-card__footer {
