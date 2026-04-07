@@ -7,11 +7,9 @@ const prefersReducedMotion = window.matchMedia(
 function slider() {
 	const swiper = new Swiper('.card__wrapper', {
 		loop: true,
-		/* slidesPerView: 2, */
-		slidesPerGroup: 1,
-		/* spaceBetween: 24, */
-		/* autoHeight: true, */
+		spaceBetween: 24,
 		initialSlide: 0,
+
 		grabCursor: true,
 		observer: true,
 		observeParents: true,
@@ -48,11 +46,9 @@ function slider() {
 		breakpoints: {
 			320: {
 				slidesPerView: 1,
-				spaceBetween: 20,
 			},
-			800: {
+			830: {
 				slidesPerView: 2,
-				spaceBetween: 24,
 			},
 		},
 	});

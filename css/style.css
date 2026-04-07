@@ -57,6 +57,7 @@
 
 	--main-box-shadow: 0px 12px 20px 1px rgb(0 0 0 / 0.2);
 	--secondary-box-shadow: 2px 2px 5px rgb(0 0 0/ 0.3);
+	--hover-box-shadow: 0px 12px 30px 5px rgb(0 0 0 / 0.4);
 }
 
 /* Browser Reset */
@@ -246,6 +247,11 @@ p {
 	text-align: center;
 	vertical-align: middle;
 	width: fit-content;
+}
+
+.tag[data-inverted='true'] {
+	background-color: var(--clr-light);
+	color: var(--clr-dark);
 }
 
 .stack-layout {
@@ -684,9 +690,11 @@ p {
 
 .cards-grid {
 	margin-top: var(--flow-space);
+	justify-items: center;
 }
 
 .card {
+	width: 100%;
 	position: relative;
 	height: 100%;
 	display: flex;
@@ -697,8 +705,22 @@ p {
 	border-radius: 15px;
 }
 
+@media (max-width: 65em) {
+	.card {
+		width: 80%;
+	}
+}
+
+@media (max-width: 45em) {
+	.card {
+		width: 100%;
+	}
+}
+
 .card:hover {
+	transform: translateY(-5px);
 	outline: 2px solid var(--clr-dark);
+	box-shadow: var(--hover-box-shadow);
 }
 
 .card__image-wrapper {
@@ -867,6 +889,7 @@ p {
 	/* Regelt den Abstand zu den Pagination-bullets */
 	margin-bottom: var(--space-2);
 	padding-inline: min(2vw, var(--space-2));
+	/* Damit Card bei Hover-Effekt nicht abgeschnitten wird: */
 	padding-block: var(--space-2);
 	overflow: hidden;
 }
@@ -877,6 +900,8 @@ p {
 }
 
 .swiper-card {
+	background-color: var(--clr-dark);
+	color: var(--clr-light);
 	border-radius: 15px;
 	display: flex;
 	flex-direction: column;
@@ -885,13 +910,14 @@ p {
 	border: 1px solid var(--clr-dark);
 	box-shadow: var(--secondary-box-shadow);
 	padding-bottom: clamp(2rem, calc(1rem + 1.8vw), 3rem);
+	outline: 2px solid var(--clr-dark);
+	overflow: hidden;
 }
 
 .swiper-card__image {
 	width: 100%;
 	aspect-ratio: 4 / 3;
 	object-fit: cover;
-	border-radius: 15px;
 	align-self: center;
 }
 
@@ -903,7 +929,7 @@ p {
 .swiper-card__content,
 .swiper-card__footer {
 	padding-top: var(--space-2);
-	padding-inline: clamp(2rem, calc(1rem + 1.8vw), 3rem);
+	padding-inline: 1em;
 }
 
 .swiper-card__footer {
@@ -911,7 +937,7 @@ p {
 }
 
 .swiper-slide:hover {
-	outline: 2px solid var(--clr-dark);
+	transform: translateY(-5px);
 }
 
 .swiper-button-next,

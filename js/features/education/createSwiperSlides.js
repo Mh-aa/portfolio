@@ -16,8 +16,6 @@ function createSwiperSlide() {
 		cardImg.alt = certificate.imgAlt;
 		cardImg.setAttribute('srcset', `${certificate.imgSrcSet}`);
 
-		card.querySelector('p').innerHTML = certificate.description;
-
 		const list = card.querySelector('ul');
 
 		for (const [key, value] of Object.entries(certificate.bullets)) {
@@ -32,6 +30,7 @@ function createSwiperSlide() {
 				const tag = document.createElement('div');
 				tag.textContent = tagText;
 				tag.classList.add('tag');
+				tag.setAttribute('data-inverted', 'true');
 				card.querySelector('.tags-wrapper').appendChild(tag);
 			});
 		}
