@@ -3,7 +3,7 @@
 import { projects } from './projects.js';
 
 function createProjectCard() {
-	const grid = document.querySelector('.cards-grid');
+	const grid = document.querySelector('.projects__cards');
 	const cardTemplate = document.getElementById('project-card-template');
 	const firstCard = document.getElementById('first-card');
 
@@ -26,12 +26,12 @@ function createProjectCard() {
 				const tag = document.createElement('div');
 				tag.textContent = tagText;
 				tag.classList.add('tag');
-				card.querySelector('.tags-wrapper').appendChild(tag);
+				card.querySelector('[data-js="card-tags"]').appendChild(tag);
 			});
 		}
 
 		if (project.isWIP === true) {
-			const badge = card.querySelector('.wip-tag');
+			const badge = card.querySelector('.card__wip-tag');
 			badge.textContent = 'WIP';
 			badge.classList.add('wip-true');
 			cardImg.classList.add('blur');

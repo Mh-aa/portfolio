@@ -13,19 +13,19 @@
 	</head>
 	<body>
 		<a href="#main-content" class="skip-link"> Zum Hauptinhalt springen </a>
-		<header class="primary-header bg-clr-dark">
-			<div class="primary-header__container container">
-				<a href="#top" class="logo"
-					><img src="images/Logo.svg" alt="Logo" />
+		<header class="header bg-clr-dark">
+			<div class="header__container container">
+				<a href="#top" class="header__logo"
+					><img src="images/logo.svg" alt="Logo" />
 				</a>
 				<button
-					class="hamburger-menu"
+					class="header__nav-toggle"
 					aria-controls="primary-navigation"
 					aria-expanded="false"
 				>
 					<svg viewBox="0 0 100 100" width="40">
 						<rect
-							class="line line__top"
+							class="header__line header__line--top"
 							width="80"
 							height="10"
 							x="10"
@@ -34,7 +34,7 @@
 							fill="var(--clr-light)"
 						></rect>
 						<rect
-							class="line line__middle"
+							class="header__line header__line--middle"
 							width="80"
 							height="10"
 							x="10"
@@ -43,7 +43,7 @@
 							fill="var(--clr-light)"
 						></rect>
 						<rect
-							class="line line__bottom"
+							class="header__line header__line--bottom"
 							width="80"
 							height="10"
 							x="10"
@@ -56,30 +56,26 @@
 				<nav
 					aria-label="Hauptnavigation"
 					id="primary-navigation"
-					class="primary-navigation"
+					class="header__nav"
 				>
-					<ul class="main-nav">
-						<li style="--i: 1">
-							<a class="main-nav__link" href="#knowhow"
-								>Know How</a
-							>
+					<ul class="header__list">
+						<li class="header__item">
+							<a class="header__link" href="#knowhow">Know How</a>
 						</li>
-						<li style="--i: 2">
+						<li class="header__item">
 							<!-- aria-current ist hier beispielhaft manuell gesetzt, später mit JS setzen und hier entfernen! -->
 							<a
-								class="main-nav__link"
+								class="header__link"
 								href="#projects"
 								aria-current="location"
 								>Projekte</a
 							>
 						</li>
-						<li style="--i: 3">
-							<a class="main-nav__link" href="#about"
-								>Über mich</a
-							>
+						<li class="header__item">
+							<a class="header__link" href="#about">Über mich</a>
 						</li>
-						<li style="--i: 4">
-							<a class="main-nav__link" href="#education"
+						<li class="header__item">
+							<a class="header__link" href="#education"
 								>Weiterbildung</a
 							>
 						</li>
@@ -93,8 +89,8 @@
 				class="hero bg-clr-accent mb-lg py-lg"
 				data-scrollspy="false"
 			>
-				<div class="stack-layout stack-layout--lg container mb-lg">
-					<div class="hero__text flow-sm">
+				<div class="grid grid--lg-2 container mb-lg">
+					<div class="flow-sm">
 						<h1 class="heading heading--xl fw-bold text-clr-light">
 							Frontend Development trifft visuelles Denken
 						</h1>
@@ -108,7 +104,7 @@
 							Motivation.
 						</p>
 					</div>
-					<div class="svg-container">
+					<div class="hero__illustration-wrapper">
 						<img
 							class="hero-fallback"
 							src="images/hero-illustration.svg"
@@ -235,7 +231,7 @@
 					</ul>
 				</div>
 				<div class="flow-sm">
-					<div class="icon-title-wrapper">
+					<div class="inline">
 						<span
 							><img
 								src="images/icons/spinner.svg"
@@ -287,8 +283,7 @@
 						kontinuierlich weiter. Zu jedem Projekt finden Sie den
 						entsprechenden Code im verlinkten GitHub-Repository.
 					</p>
-					<!-- Projektkarte ist hardgecodet, später mit Grid dynamisch erstellen -->
-					<div class="cards-grid stack-layout stack-layout--lg">
+					<div class="projects__cards grid grid--lg-2">
 						<template id="project-card-template">
 							<div class="card">
 								<div class="card__image-wrapper">
@@ -305,21 +300,20 @@
 									<p></p>
 								</div>
 								<div class="card__footer">
-									<div class="links-wrapper">
-										<p>
-											<a href="" class="card__link"
-												>Live Demo</a
-											>
-										</p>
-										<p>
-											<a href="" class="card__link"
-												>Github Repository</a
-											>
-										</p>
+									<div class="cluster">
+										<a href="" class="card__link"
+											>Live Demo</a
+										>
+										<a href="" class="card__link"
+											>Github Repository</a
+										>
 									</div>
-									<div class="tags-wrapper"></div>
+									<div
+										class="cluster"
+										data-js="card-tags"
+									></div>
 								</div>
-								<div class="wip-tag"></div>
+								<div class="card__wip-tag"></div>
 							</div>
 						</template>
 						<div class="card" id="first-card">
@@ -353,19 +347,13 @@
 								</p>
 							</div>
 							<div class="card__footer">
-								<div class="links-wrapper">
-									<p>
-										<a href="#" class="card__link"
-											>Live Demo</a
-										>
-									</p>
-									<p>
-										<a href="" class="card__link"
-											>Github Repository</a
-										>
-									</p>
+								<div class="cluster">
+									<a href="#" class="card__link">Live Demo</a>
+									<a href="" class="card__link"
+										>Github Repository</a
+									>
 								</div>
-								<div class="tags-wrapper">
+								<div class="cluster">
 									<div class="tag">Vanilla JS</div>
 									<div class="tag">Vanilla CSS</div>
 									<div class="tag">Async/Await</div>
@@ -374,7 +362,7 @@
 									<div class="tag">A11y</div>
 								</div>
 							</div>
-							<div class="wip-tag"></div>
+							<div class="card__wip-tag"></div>
 						</div>
 					</div>
 				</div>
@@ -402,7 +390,7 @@
 					<h2 class="heading heading--xl fw-bold text-clr-light">
 						Über mich
 					</h2>
-					<div class="stack-layout stack-layout--md">
+					<div class="grid grid--md-2">
 						<div class="about__image-wrapper">
 							<img
 								src="images/about-portrait-500x500.png"
@@ -498,7 +486,7 @@
 										loading="lazy"
 									/>
 									<div class="swiper-card__content flow-sm">
-										<div class="icon-title-wrapper">
+										<div class="inline">
 											<span
 												><img
 													src="images/icons/icon_light-bulb-26.svg"
@@ -515,7 +503,7 @@
 										<ul class="flow-sm"></ul>
 									</div>
 									<div
-										class="swiper-card__footer tags-wrapper"
+										class="swiper-card__footer cluster"
 									></div></li
 							></template>
 							<li class="swiper-card swiper-slide">
@@ -562,7 +550,7 @@
 										</li>
 									</ul>
 								</div>
-								<div class="swiper-card__footer tags-wrapper">
+								<div class="swiper-card__footer cluster">
 									<p class="tag" data-inverted="true">
 										Plattform: Udemy
 									</p>
@@ -608,3 +596,33 @@
 		</footer>
 	</body>
 </html>
+
+<!-- <section id="projects" class="projects pb-xxl" data-scrollspy="true">
+	<div class="container flow-sm">
+		<h2 class="projects__heading heading heading--xl fw-bold"></h2>
+		<p class="projects__text"></p>
+		<div class="projects__cards grid grid--lg-2">
+			<div class="card" id="first-card">
+				<div class="card__image-wrapper">
+					<img />
+				</div>
+				<div class="card__content">
+					<h2 class="card__heading"></h2>
+					<p></p>
+				</div>
+				<div class="card__footer">
+					<div class="cluster">
+						<a href="#" class="card__link"></a>
+						<a href="" class="card__link"></a>
+					</div>
+					<div class="cluster">
+						<div class="tag"></div>
+						<div class="tag"></div>
+						<div class="tag"></div>
+					</div>
+				</div>
+				<div class="card__wip-tag"></div>
+			</div>
+		</div>
+	</div>
+</section> -->

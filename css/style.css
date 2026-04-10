@@ -2,6 +2,16 @@
 
 /* TODO: Naming noch mal anschauen ob konsistent */
 
+/* TODO 2. Farbige Akzentlinie pro Kurs
+
+Mach jede Karte minimal individuell:
+
+links oder oben ein farbiger Streifen
+Farbe je nach Kategorie:
+Frontend → Blau
+Backend → Grün
+Fullstack → Lila */
+
 :root {
 	--clr-dark: hsl(0, 0%, 10%);
 	--clr-light: hsl(0, 0%, 100%);
@@ -122,16 +132,6 @@ p {
 }
 
 /* Utility classes */
-.sr-only {
-	clip: rect(1px, 1px, 1px, 1px);
-	clip-path: inset(50%);
-	height: 1px;
-	width: 1px;
-	margin: -1px;
-	overflow: hidden;
-	padding: 0;
-	position: absolute;
-}
 
 .bg-clr-dark {
 	background-color: var(--clr-dark);
@@ -218,65 +218,6 @@ p {
 }
 */
 
-.container {
-	width: var(--container-width);
-	margin-inline: auto;
-}
-
-.tags-wrapper,
-.links-wrapper {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: flex-start;
-	gap: var(--space-2);
-}
-
-.icon-title-wrapper {
-	display: flex;
-	align-items: center;
-	gap: var(--space-2);
-}
-
-.tag {
-	background-color: var(--clr-dark);
-	color: var(--clr-light);
-	font-size: var(--fs-tag);
-	font-weight: var(--fw-bold);
-	padding: var(--tag-padding);
-	border-radius: 8px;
-	text-align: center;
-	vertical-align: middle;
-	width: fit-content;
-}
-
-.tag[data-inverted='true'] {
-	background-color: var(--clr-light);
-	color: var(--clr-dark);
-}
-
-.stack-layout {
-	display: grid;
-	grid-template-rows: repeat(2, auto);
-	gap: var(--space-3);
-}
-
-@media (min-width: 50em) {
-	.stack-layout--md {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media (min-width: 65em) {
-	.stack-layout--lg {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-.scroll-lock {
-	overflow: hidden;
-	height: 100vh;
-}
-
 /* General styling */
 body {
 	font-family: var(--ff-body);
@@ -296,6 +237,17 @@ h3 {
 p {
 	hyphens: manual;
 	text-wrap: pretty;
+}
+
+.sr-only {
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	width: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
 }
 
 .overlay {
@@ -329,9 +281,72 @@ p {
 	top: 0;
 }
 
+.container {
+	width: var(--container-width);
+	margin-inline: auto;
+}
+
+.cluster {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	gap: var(--space-2);
+}
+
+.inline {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.tag {
+	background-color: var(--clr-dark);
+	color: var(--clr-light);
+	font-size: var(--fs-tag);
+	font-weight: var(--fw-bold);
+	padding: var(--tag-padding);
+	border-radius: 8px;
+	text-align: center;
+	vertical-align: middle;
+	width: fit-content;
+}
+
+.tag[data-inverted='true'] {
+	background-color: var(--clr-light);
+	color: var(--clr-dark);
+}
+
+.grid {
+	display: grid;
+	grid-template-rows: repeat(2, auto);
+	gap: var(--space-3);
+}
+
+@media (min-width: 50em) {
+	.grid--md-2 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 65em) {
+	.grid--lg-2 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.scroll-lock {
+	overflow: hidden;
+	height: 100vh;
+}
+
+.blur,
+.lazy {
+	filter: blur(0.5rem);
+}
+
 /* Header and mobile menu styling */
 
-.primary-header {
+.header {
 	position: sticky;
 	top: 0;
 	left: 0;
@@ -340,18 +355,18 @@ p {
 	box-shadow: var(--main-box-shadow);
 }
 
-.primary-header__container {
+.header__container {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	padding-block: var(--space-2);
 }
 
-.logo {
+.header__logo {
 	height: clamp(50px, 8vw, 60px);
 }
 
-.primary-navigation {
+.header__nav {
 	background-color: var(--clr-light);
 	position: absolute;
 	/* top verschiebt das Element von der oberen Kante des nächsten Elements aus, was ein position-value hat dsas NICHT static ist, in diesem Fall primary-header und nicht primary-header__container */
@@ -366,14 +381,14 @@ p {
 	transition: transform 0.2s ease, opacity 0.1s ease;
 }
 
-.primary-navigation.is-open {
+.header__nav.is-open {
 	transition: transform 0.3s ease, opacity 0.2s ease;
 	transform: scaleY(1);
 	opacity: 1;
 	pointer-events: auto;
 }
 
-.main-nav {
+.header__list {
 	gap: var(--space-4);
 	color: var(--clr-dark);
 	display: flex;
@@ -383,27 +398,44 @@ p {
 	padding: 4em;
 }
 
-.main-nav a {
+.header__link {
 	display: inline-block;
 	padding: var(--space-1);
 	transform: translateY(-50px);
 	opacity: 0;
 }
 
-.main-nav a:hover,
-.main-nav a:active {
+.header__link:hover,
+.header__link:active {
 	font-weight: var(--fw-bold);
 }
 
-.primary-navigation.is-open .main-nav a {
-	--i: 0;
+.header__nav.is-open .header__link {
 	opacity: 1;
 	transition: transform 0.1s ease, opacity 0.1s ease;
 	transform: translateY(0);
 	transition-delay: calc(var(--i) * 0.1s);
 }
 
-.hamburger-menu {
+.header-item {
+	/* Fallback, falls es mal kein nth-child matchen sollte */
+	--i: 0;
+}
+
+.header__item:nth-child(1) {
+	--i: 1;
+}
+.header__item:nth-child(2) {
+	--i: 2;
+}
+.header__item:nth-child(3) {
+	--i: 3;
+}
+.header__item:nth-child(4) {
+	--i: 4;
+}
+
+.header__nav-toggle {
 	all: unset;
 	display: inline-block;
 	border: none;
@@ -414,37 +446,37 @@ p {
 	-moz-appearance: none;
 }
 
-.line {
+.header__line {
 	transition: translate 0.4s ease, rotate 0.4s ease, opacity 0ms 0.4ms;
 	transform-box: fill-box;
 	transform-origin: center;
 }
 
-.line__top,
-.line__bottom {
+.header__line--top,
+.header__line--bottom {
 	translate: 0 0;
 	rotate: 0deg;
 	transition-delay: 0.4s, 0s;
 }
 
-.hamburger-menu[aria-expanded='true'] .line__top {
+.header__nav-toggle[aria-expanded='true'] .header__line--top {
 	translate: 0 30px;
 	rotate: 45deg;
 	transition-delay: 0s, 0.4s;
 }
 
-.hamburger-menu[aria-expanded='true'] .line__middle {
+.header__nav-toggle[aria-expanded='true'] .header__line--middle {
 	opacity: 0;
 }
 
-.hamburger-menu[aria-expanded='true'] .line__bottom {
+.header__nav-toggle[aria-expanded='true'] .header__line--bottom {
 	translate: 0 -30px;
 	rotate: -45deg;
 	transition-delay: 0s, 0.4s;
 }
 
 @media (min-width: 50em) {
-	.primary-navigation {
+	.header__nav {
 		background-color: var(--clr-dark);
 		position: static;
 		width: auto;
@@ -454,7 +486,7 @@ p {
 		box-shadow: none;
 	}
 
-	.main-nav {
+	.header__list {
 		display: flex;
 		flex-direction: row;
 		gap: clamp(var(--space-2), calc(0.6rem + 1.9vw), var(--space-4));
@@ -462,18 +494,18 @@ p {
 		padding: 0;
 	}
 
-	.main-nav a {
+	.header__link {
 		transform: none;
 		opacity: 1;
 	}
 
-	.main-nav a:hover,
-	.main-nav a.active {
+	.header__link:hover,
+	.header__link.is-active {
 		border-bottom: 3px solid var(--clr-light);
 		padding-bottom: var(--space-1);
 	}
 
-	.hamburger-menu {
+	.header__nav-toggle {
 		display: none;
 	}
 }
@@ -491,7 +523,7 @@ p {
 	}
 }
 
-.svg-container {
+.hero__illustration-wrapper {
 	justify-self: center;
 	display: flex;
 	justify-content: center;
@@ -506,7 +538,7 @@ p {
 
 /* Hero illustration styles and animation */
 
-.hero__illustration.animate {
+.hero__illustration.is-animated {
 	justify-self: center;
 	stroke-dasharray: 2284;
 	stroke-dashoffset: 2284;
@@ -519,14 +551,14 @@ p {
 	}
 }
 
-.slide-in-left.animate,
-.slide-in-top.animate {
+.slide-in-left.is-animated,
+.slide-in-top.is-animated {
 	opacity: 0;
 	transform: translateX(200px);
 	animation: slideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.slide-in-top.animate {
+.slide-in-top.is-animated {
 	transform: translateY(-200px);
 }
 
@@ -537,22 +569,25 @@ p {
 	}
 }
 
-.pop-in.animate {
+.pop-in.is-animated {
 	opacity: 0;
 	transform: scale(0);
 	transform-origin: center;
 	transform-box: fill-box;
 	animation: popIn 0.6s cubic-bezier(0.75, 0.02, 0.33, 0.99) forwards;
+	/* Der zweite Wert (0s) ist der Fallback, sollte ein Element keinen --delay gesetzt haben */
+	animation-delay: var(--delay, 0s);
 }
 
-.HTML-tag.animate {
-	animation-delay: 0.6s;
+/* Es ist besser konsistent zu bleiben, da wir nirgendwo eine Animation an ein Element koppeln, sondern an eine Animationsklasse. Deswegen setzen wir hier bei den Elementen dann nur eine delay-Variable, regeln den delay aber oben in der Animationsklasse */
+.HTML-tag {
+	--delay: 0.6s;
 }
-.CSS-tag.animate {
-	animation-delay: 1s;
+.CSS-tag {
+	--delay: 1s;
 }
-.JS-tag.animate {
-	animation-delay: 1.4s;
+.JS-tag {
+	--delay: 1.4s;
 }
 
 @keyframes popIn {
@@ -576,26 +611,27 @@ p {
 	animation: steamUp 3s ease-in-out infinite;
 	transform-box: fill-box;
 	transform-origin: center;
+	animation-delay: var(--delay, 0s);
 }
 
 .steam-particle1 {
-	animation-delay: 0.3s;
+	--delay: 0.3s;
 }
 .steam-particle2 {
-	animation-delay: 0.5s;
+	--delay: 0.5s;
 }
 .steam-particle3 {
-	animation-delay: 0.7s;
+	--delay: 0.7s;
 }
 
 .steam-particle4 {
-	animation-delay: 0.9s;
+	--delay: 0.9s;
 }
 .steam-particle5 {
-	animation-delay: 1s;
+	--delay: 1s;
 }
 .steam-particle6 {
-	animation-delay: 1.2s;
+	--delay: 1.2s;
 }
 
 @keyframes steamUp {
@@ -688,7 +724,7 @@ p {
 	text-align: center;
 }
 
-.cards-grid {
+.projects__cards {
 	margin-top: var(--flow-space);
 	justify-items: center;
 }
@@ -745,6 +781,7 @@ p {
 }
 
 .card__footer {
+	display: block;
 	margin-top: auto;
 }
 
@@ -788,19 +825,14 @@ p {
 	border-left: 6px solid var(--clr-dark);
 }
 
-.blur,
-.lazy {
-	filter: blur(0.5rem);
-}
-
-.wip-true.wip-tag {
+.wip-true.card__wip-tag {
 	font-size: var(--fs-heading-md);
 	font-family: var(--ff-heading);
 	font-weight: var(--fw-semibold);
 	color: var(--clr-light);
 }
 
-.wip-true.wip-tag {
+.wip-true.card__wip-tag {
 	--f: 0.4em; /* control the folded part */
 	--r: 0.8em; /* control the cutout */
 

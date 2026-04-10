@@ -6,8 +6,8 @@ function scrollActiveNav() {
 	if (sections.length === 0) return;
 
 	function observerCallback(entries) {
-		document.querySelectorAll('.main-nav a').forEach((link) => {
-			link.classList.remove('active');
+		document.querySelectorAll('.header__link').forEach((link) => {
+			link.classList.remove('is-active');
 		});
 
 		let activeLink = '';
@@ -19,7 +19,7 @@ function scrollActiveNav() {
 			activeLink = document.querySelector(`a[href="#${activeId}"]`);
 		});
 
-		if (activeLink) activeLink.classList.add('active');
+		if (activeLink) activeLink.classList.add('is-active');
 	}
 
 	const observerOptions = {

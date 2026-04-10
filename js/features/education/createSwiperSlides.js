@@ -31,7 +31,7 @@ function createSwiperSlide() {
 				tag.textContent = tagText;
 				tag.classList.add('tag');
 				tag.setAttribute('data-inverted', 'true');
-				card.querySelector('.tags-wrapper').appendChild(tag);
+				card.querySelector('.swiper-card__footer').appendChild(tag);
 			});
 		}
 		cardList.appendChild(card);

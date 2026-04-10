@@ -1,8 +1,8 @@
 'use strict';
 
 function mobileMenuFunctionality() {
-	const hamburgerMenuBtn = document.querySelector('.hamburger-menu');
-	const menu = document.querySelector('.primary-navigation');
+	const hamburgerMenuBtn = document.querySelector('.header__nav-toggle');
+	const menu = document.querySelector('.header__nav');
 	const overlay = document.querySelector('.overlay');
 	let scrollPosition = 0;
 
@@ -61,7 +61,7 @@ function mobileMenuFunctionality() {
 	function focusTrap(e) {
 		if (e.key !== 'Tab') return;
 		// Innerhalb der Focustrap die Elements holen, damit sie immer wieder dynamisch geholt werden, wenn man das Menü öffnet (falls sie sich irgendwann mal dynamisch ändern sollten)
-		const focusableElements = menu.querySelectorAll('.main-nav__link');
+		const focusableElements = menu.querySelectorAll('.header__link');
 		const firstElement = focusableElements[0];
 		const lastElement = focusableElements[focusableElements.length - 1];
 		// Das hier lässt den Tab im Kreis wandern, vorwärts und rückwärts
@@ -94,7 +94,7 @@ function mobileMenuFunctionality() {
 		// Dieses Verhalten vom mobile Menü, darf nur im mobile State passieren, da dort das Menü beim Klick auf den Link schließt und dann aria-hidden=true und inert gesetzt wird. Das darf im Desktop View nicht passieren, deswegen ein Mal matchmedia abfragen:
 		if (!mobileQuery.matches) return;
 
-		const link = e.target.closest('.main-nav__link');
+		const link = e.target.closest('.header__link');
 		if (!link) return;
 		hamburgerMenuBtn.focus();
 		setMenuState(false);

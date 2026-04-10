@@ -2,7 +2,7 @@
 
 /* timeout als default parameter, damit es von außen überschrieben werden kann */
 async function fetchSVG(timeout = 5000) {
-	const svgContainer = document.querySelector('.svg-container');
+	const svgContainer = document.querySelector('.hero__illustration-wrapper');
 	if (!svgContainer) return;
 
 	/* The AbortController interface represents a controller object that allows you to abort one or more Web requests as and when desired. Besser als setTimeout weil es den Request wirklich stoppt */
@@ -32,7 +32,9 @@ async function lazyLoaderHeroSVG() {
 	/* Die Initiierung des IntersectionObservers muss in einem Promise stattfinden, das pending ist, bis das SVG gefetcht wurde und darf erst dann resolved werden! Oder eben rejected, wenn aus der ersten Funktion ein Error kam. Ansonsten können wir die Error aus den async Functions nicht an die main weiterleiten - das Promise aus lazyLoaderHeroSVG resolved sonst direkt, sobald der Observer initiiert wurde, wird an die main weitergereicht und alle anderen Error bleiben hier im Module stecken. */
 	return new Promise((resolve, reject) => {
 		/* Zur Sicherheit noch Mal checken oder Container wirklich existiert, damit der Code nicht crasht falls die Variable null ist */
-		const svgContainer = document.querySelector('.svg-container');
+		const svgContainer = document.querySelector(
+			'.hero__illustration-wrapper'
+		);
 		const fallback = svgContainer?.querySelector('.hero-fallback');
 
 		/* Da der Setup des IntersectionObserver nun ein Promise ist, muss hier im guard auch ein Promise resolved werden: */
@@ -47,13 +49,11 @@ async function lazyLoaderHeroSVG() {
 			try {
 				await fetchSVG();
 
-				if (window.sessionStorage.getItem('animated') === null) {
-					const elements = document.querySelectorAll(
-						'.hero__illustration, .plant, .mug, .HTML-tag, .CSS-tag, .JS-tag'
-					);
-					elements.forEach((el) => el.classList.add('animate'));
+				if (window.sessionStorage.getItem('is-animated') === null) {
+					const elements = document.querySelectorAll('.animatable');
+					elements.forEach((el) => el.classList.add('is-animated'));
 
-					window.sessionStorage.setItem('animated', 1);
+					window.sessionStorage.setItem('is-animated', 1);
 				}
 
 				resolve();
