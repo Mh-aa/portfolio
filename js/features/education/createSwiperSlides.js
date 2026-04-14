@@ -3,14 +3,14 @@
 import { certificates } from './certificates.js';
 
 function createSwiperSlide() {
-	const cardList = document.querySelector('.card__list');
-	const cardTemplate = document.getElementById('swiper-card-template');
+	const cardList = document.querySelector('.education__list');
+	const cardTemplate = document.getElementById('education-card-template');
 
 	if (!cardList || !cardTemplate) return;
 
 	certificates.forEach((certificate) => {
 		const card = cardTemplate.content.cloneNode(true);
-		const cardImg = card.querySelector('.swiper-card__image');
+		const cardImg = card.querySelector('.education__image');
 
 		cardImg.src = certificate.imgPath;
 		cardImg.alt = certificate.imgAlt;
@@ -29,9 +29,8 @@ function createSwiperSlide() {
 			certificate.tags.forEach((tagText) => {
 				const tag = document.createElement('div');
 				tag.textContent = tagText;
-				tag.classList.add('tag');
-				tag.setAttribute('data-inverted', 'true');
-				card.querySelector('.swiper-card__footer').appendChild(tag);
+				tag.classList.add('tag', 'tag--inverted');
+				card.querySelector('.education__footer').appendChild(tag);
 			});
 		}
 		cardList.appendChild(card);

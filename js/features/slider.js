@@ -5,7 +5,7 @@ const prefersReducedMotion = window.matchMedia(
 ).matches;
 
 function slider() {
-	const swiper = new Swiper('.card__wrapper', {
+	const swiper = new Swiper('.education__viewport', {
 		loop: true,
 		spaceBetween: 24,
 		initialSlide: 0,
