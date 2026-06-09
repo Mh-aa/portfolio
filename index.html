@@ -3,11 +3,13 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex, nofollow" />
 		<title>Web Development Portfolio</title>
 		<link rel="stylesheet" href="css/normalize.css/normalize.css" />
 		<link rel="stylesheet" href="css/swiper-bundle.min.css" />
 		<link rel="stylesheet" href="css/fonts.css" />
-		<link rel="stylesheet" href="css/style.css" />
+		<link rel="stylesheet" href="css/main.css" />
+		<link rel="stylesheet" href="css/shared.css" />
 		<script src="js/swiper-bundle.min.js" defer></script>
 		<script type="module" src="js/main.js"></script>
 	</head>
@@ -437,7 +439,9 @@
 								ein Jahr lang intensiv mit
 								Programmier&shy;sprachen, Web-Technologien und
 								grundlegenden Entwicklungs&shy;konzepten
-								aus&shy;einander&shy;zusetzen.
+								aus&shy;einander&shy;zusetzen und nun
+								schließ&shy;lich den Schritt als
+								Quer&shy;ein&shy;steiger in die IT zu wagen.
 							</p>
 						</div>
 					</div>
@@ -572,31 +576,32 @@
 		<footer class="footer bg-clr-accent text-clr-light">
 			<div class="footer__container container py-md">
 				<p>© Copyright  2026</p>
-				<div class="footer__row">
-					<nav aria-label="Footer-Navigation">
-						<ul class="footer__list">
-							<!-- aria-current ist hier hardgecodet, damit ich es nicht vergesse. Muss dann mit JS gesetzt werdne, wenn man auf der jeweiligen Unterseite ist -->
-							<li>
-								<a href="/datenschutz" aria-current="page"
-									>Datenschutz</a
-								>
-							</li>
-						</ul>
-					</nav>
-					<div class="footer__meta">
-						<p>
-							Icons by
-							<a
-								target="_blank"
-								href="https://icons8.com"
-								rel="noopener noreferrer"
-								>Icons8
-								<span class="sr-only"
-									>(öffnet in neuem Tab)</span
-								></a
+				<nav aria-label="Footer-Navigation">
+					<ul class="footer__list">
+						<!-- aria-current ist hier hardgecodet, damit ich es nicht vergesse. Muss dann mit JS gesetzt werdne, wenn man auf der jeweiligen Unterseite ist -->
+						<li>
+							<a href="/impressum.html" aria-current="page"
+								>Impressum</a
 							>
-						</p>
-					</div>
+						</li>
+						<li>
+							<a href="/datenschutz.html">Datenschutz</a>
+						</li>
+					</ul>
+				</nav>
+				<div class="footer__meta">
+					<p>
+						Icons by
+						<a
+							target="_blank"
+							href="https://icons8.com"
+							rel="noopener noreferrer"
+							>Icons8
+							<span class="sr-only"
+								>(öffnet in neuem Tab)</span
+							></a
+						>
+					</p>
 				</div>
 			</div>
 		</footer>
