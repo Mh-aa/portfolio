@@ -724,9 +724,3 @@ Fullstack → Lila */
 .swiper-pagination-bullet-active {
 	background-color: var(--clr-accent);
 }
-
-/* aria-current styling */
-/* a[aria-current] {
-	font-weight: 600;
-	border-bottom: 2px solid currentColor;
-  } */

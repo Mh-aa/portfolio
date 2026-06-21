@@ -13,8 +13,8 @@
 
 	--fs-heading-xl: clamp(2rem, calc(1.8rem + 1.1vw), 2.75rem);
 	--fs-heading-lg: clamp(1.75rem, calc(1.7rem + 0.4vw), 2rem);
-	--fs-heading-md: clamp(1rem, calc(0.86rem + 0.7vw), 1.5rem);
-	--fs-heading-sm: clamp(0.75rem, 0.6rem + 0.7vw, 1.25rem);
+	--fs-heading-md: clamp(1.25rem, calc(1.1rem + 0.7vw), 1.75rem);
+	--fs-heading-sm: clamp(1rem, 0.6rem + 0.7vw, 1.25rem);
 
 	--fs-body: clamp(1rem, calc(1rem + 0.2vw), 1.125rem);
 	--fs-body-lg: clamp(1.125rem, calc(1.1rem + 0.4vw), 1.375rem);
@@ -86,8 +86,11 @@ a:visited,
 a:hover,
 a:active {
 	text-decoration: none;
-	color: inherit;
 	outline: none;
+}
+
+a {
+	color: inherit;
 }
 
 :focus-visible,
@@ -180,12 +183,12 @@ p {
 	margin: clamp(2.5rem, calc(1.6rem + 4.5vw), var(--space-lg)) 0;
 } */
 
-/* .mt-xl {
-	margin-top: clamp(var(--space-lg), calc(3.2rem + 9vw), var(--space-xl));
-} */
+.mt-xl {
+	margin-top: clamp(var(--space-10), calc(3.2rem + 9vw), var(--space-20));
+}
 
 .mb-lg {
-	margin-bottom: clamp(2.5rem, calc(1.6rem + 4.5vw), var(--space-10));
+	margin-bottom: clamp(var(--space-5), calc(1.6rem + 4.5vw), var(--space-10));
 }
 
 .mb-xl {
@@ -193,7 +196,7 @@ p {
 }
 
 .py-lg {
-	padding: clamp(2.5rem, calc(1.6rem + 4.5vw), var(--space-10)) 0;
+	padding: clamp(var(--space-5), calc(1.6rem + 4.5vw), var(--space-10)) 0;
 }
 
 .py-md {
@@ -314,6 +317,35 @@ p {
 }
 
 .footer__list a:hover,
+.footer__list a[aria-current='page'],
 .footer__meta a:hover {
 	border-bottom-color: var(--clr-light);
+}
+
+/* Sticky Footer */
+.page--sticky-footer {
+	min-height: 100vh;
+	display: grid;
+	grid-template-rows: 1fr auto;
+}
+
+.back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: var(--space-2);
+	border-radius: 16px;
+	background-color: var(--clr-dark);
+	color: var(--clr-light);
+	font-size: var(--fs-body-lg);
+}
+
+.back-link::before {
+	content: '';
+	width: 0.6rem;
+	height: 0.6rem;
+	border-left: 2px solid var(--clr-light);
+	border-bottom: 2px solid var(--clr-light);
+	transform: rotate(45deg);
+	font-weight: var(--fw-bold);
 }
