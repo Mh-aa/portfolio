@@ -34,7 +34,7 @@ function createProjectCard() {
 			const badge = card.querySelector('.card__wip-tag');
 			badge.textContent = 'WIP';
 			badge.classList.add('wip-true');
-			cardImg.classList.add('blur');
+			cardImg.classList.add('blur', 'lazy');
 		} else {
 			cardImg.classList.add('lazy');
 		}

@@ -1,22 +1,10 @@
 /* TODO: Paddings sind teilweise noch hardgecoded - Component paddings sollten gekapselt sein. Noch mal drüber schauen was man mit dem Header usw. macht */
 
-/* TODO: Naming noch mal anschauen ob konsistent */
-
-/* TODO 2. Farbige Akzentlinie pro Kurs
-
-Mach jede Karte minimal individuell:
-
-links oder oben ein farbiger Streifen
-Farbe je nach Kategorie:
-Frontend → Blau
-Backend → Grün
-Fullstack → Lila */
-
 /* General Styling */
 .overlay {
 	position: fixed;
 	inset: 0;
-	background: rgba(0, 0, 0, 0.5);
+	background: hsl(0 0% 0% / 0.6);
 	opacity: 0;
 	pointer-events: none;
 	transition: opacity 0.3s ease;
@@ -121,11 +109,10 @@ Fullstack → Lila */
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	padding: 4em;
+	padding: var(--space-8);
 }
 
 .header__link {
-	padding: 0.5em 0.75em;
 	display: inline-block;
 	padding: var(--space-1);
 	transform: translateY(-50px);
@@ -222,7 +209,7 @@ Fullstack → Lila */
 	}
 
 	.header__link {
-		padding: 0.5em 0.75em;
+		padding: var(--space-1) var(--space-2);
 		transform: none;
 		opacity: 1;
 	}
@@ -348,7 +335,6 @@ Fullstack → Lila */
 .steam-particle3 {
 	--delay: 0.7s;
 }
-
 .steam-particle4 {
 	--delay: 0.9s;
 }
@@ -450,7 +436,7 @@ Fullstack → Lila */
 }
 
 .projects__cards {
-	margin-top: var(--flow-space);
+	padding-top: var(--space-4);
 	justify-items: center;
 }
 
@@ -492,12 +478,13 @@ Fullstack → Lila */
 
 .card__image {
 	width: 100%;
+	height: 100%;
+	object-position: top;
 	object-fit: cover;
 }
 
 .card__content,
 .card__footer {
-	/* Muss noch geclampt werden! */
 	padding: var(--space-2);
 }
 
@@ -565,8 +552,8 @@ Fullstack → Lila */
 	margin-top: 0;
 	right: 20px;
 	top: calc(-1 * var(--f));
-	padding-top: 0.5em;
-	padding-inline: 0.75em;
+	padding-top: var(--space-1);
+	padding-inline: calc(var(--space-1) * 1.5);
 	border: solid #0000;
 	border-width: 0 calc(2 * var(--f)) var(--r) 0;
 	background: radial-gradient(50% 100% at bottom, #0005 98%, #0000 101%) 100%
@@ -666,7 +653,7 @@ Fullstack → Lila */
 	align-items: start;
 	border: 1px solid var(--clr-dark);
 	box-shadow: var(--secondary-box-shadow);
-	padding-bottom: clamp(2rem, calc(1rem + 1.8vw), 3rem);
+	padding-bottom: clamp(var(--space-4), calc(1rem + 1.8vw), var(--space-6));
 	outline: 2px solid var(--clr-dark);
 	overflow: hidden;
 }
@@ -680,13 +667,13 @@ Fullstack → Lila */
 
 .education__list-items {
 	list-style: disc;
-	padding-left: 1em;
+	padding-left: var(--space-2);
 }
 
 .education__content,
 .education__footer {
 	padding-top: var(--space-2);
-	padding-inline: 1em;
+	padding-inline: var(--space-2);
 }
 
 .education__footer {
@@ -713,7 +700,7 @@ Fullstack → Lila */
 		border-radius: 50%;
 		display: grid;
 		place-items: center;
-		filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+		filter: drop-shadow(2px 2px 2px hsl(0 0% 0% / 0.5));
 	}
 }
 
