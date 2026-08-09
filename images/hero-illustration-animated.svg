@@ -8,7 +8,7 @@
 						aria-hidden="true"
 					>
 						<g>
-							<g class="plant slide-in-left animatable">
+							<g class="plant slide-in-right animatable">
 								<g class="plant-fills">
 									<path
 										fill="var(--clr-dark)"
