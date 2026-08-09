@@ -583,7 +583,7 @@
 }
 
 .about__image-wrapper {
-	border-right: 5px solid var(--clr-light);
+	border: 2px solid var(--clr-light);
 	border-radius: 15px;
 	overflow: hidden;
 	max-width: calc(var(--space-30) * 2);

@@ -1,7 +1,7 @@
 export const projects = [
 	{
-		imgPath: 'images/project-img2-lazy.png',
-		dataImgSrc: 'images/project-img2-800x419.png',
+		imgPath: 'images/project-img2-lazy.webp',
+		dataImgSrc: 'images/project-img2-800x419.webp',
 		imgAlt: 'Screenshot Tip App Website',
 		title: 'Tip App',
 		description:

@@ -2,8 +2,8 @@
 
 export const certificates = [
 	{
-		imgPath: 'images/certificate-img2-lazy.png',
-		imgSrcSet: 'images/certificate-img2-800x595.png',
+		imgPath: 'images/certificate-img2-lazy.webp',
+		imgSrcSet: 'images/certificate-img2-800x595.webp',
 		imgAlt: 'Zertifikat: The Complete Full-Stack Web Development Bootcamp von Udemy',
 		bullets: {
 			'Frontend Technologies:': 'HTML5, CSS3, JavaScript und jQuery',
@@ -13,8 +13,8 @@ export const certificates = [
 		tags: ['Plattform: Udemy', 'Abgeschlossen am: 12.02.2025'],
 	},
 	{
-		imgPath: 'images/certificate-img3-lazy.png',
-		imgSrcSet: 'images/certificate-img3-800x595.png',
+		imgPath: 'images/certificate-img3-lazy.webp',
+		imgSrcSet: 'images/certificate-img3-800x595.webp',
 		imgAlt: 'Zertifikat: CSS - The Complete Guide 2025',
 		bullets: {
 			'CSS Grundlagen:':
@@ -26,8 +26,8 @@ export const certificates = [
 		tags: ['Plattform: Udemy', 'Abgeschlossen am: 12.12.2025'],
 	},
 	{
-		imgPath: 'images/certificate-img4-lazy.png',
-		imgSrcSet: 'images/certificate-img4-800x595.png',
+		imgPath: 'images/certificate-img4-lazy.webp',
+		imgSrcSet: 'images/certificate-img4-800x595.webp',
 		imgAlt: 'Zertifikat: Datenstrukturen und Algorithmen von Udemy',
 		bullets: {
 			'JavaScript Grundlagen':
