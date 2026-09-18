@@ -276,60 +276,12 @@ p {
 	gap: var(--space-2);
 }
 
-.footer__list {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-2);
-	align-items: center;
-}
-
-@media (min-width: 50em) {
-	.footer__list {
-		flex-direction: row;
-		gap: var(--space-4);
-	}
-}
-
-.footer__list a,
 .footer__meta a {
 	text-decoration: none;
 	border-bottom: 1px solid transparent;
-}
-
-.footer__meta a {
 	font-weight: var(--fw-semibold);
 }
 
-.footer__list a:hover,
-.footer__list a[aria-current='page'],
 .footer__meta a:hover {
 	border-bottom-color: var(--clr-light);
-}
-
-/* Sticky Footer */
-.page--sticky-footer {
-	min-height: 100vh;
-	display: grid;
-	grid-template-rows: 1fr auto;
-}
-
-.back-link {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-1);
-	padding: var(--space-2);
-	border-radius: 16px;
-	background-color: var(--clr-dark);
-	color: var(--clr-light);
-	font-size: var(--fs-body-lg);
-}
-
-.back-link::before {
-	content: '';
-	width: 0.6rem;
-	height: 0.6rem;
-	border-left: 2px solid var(--clr-light);
-	border-bottom: 2px solid var(--clr-light);
-	transform: rotate(45deg);
-	font-weight: var(--fw-bold);
 }
