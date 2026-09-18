@@ -380,25 +380,26 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hero__illustration {
+	.hero__illustration.is-animated {
 		stroke-dashoffset: 0;
 		animation: none;
 	}
 
-	.slide-in-left,
-	.slide-in-top {
+	.slide-in-left.is-animated,
+	.slide-in-right.is-animated,
+	.slide-in-top.is-animated {
 		opacity: 1;
 		transform: none;
 		animation: none;
 	}
 
-	.pop-in {
+	.pop-in.is-animated {
 		opacity: 1;
 		transform: scale(1);
 		animation: none;
 	}
 
-	.steam-particles > * {
+	.steam-particles.is-animated > * {
 		opacity: 1;
 		transform: none;
 		animation: none;
