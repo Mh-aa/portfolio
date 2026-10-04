@@ -21,6 +21,14 @@ function createProjectCard() {
 		card.querySelector('.card__heading').textContent = project.title;
 		card.querySelector('p').innerHTML = project.description;
 
+		const links = card.querySelectorAll('.card__link');
+
+		links.forEach((link) => {
+			link.dataset.link === 'demo'
+				? (link.href = `${project.demoLink}`)
+				: (link.href = `${project.repoLink}`);
+		});
+
 		if (project.tags) {
 			project.tags.forEach((tagText) => {
 				const tag = document.createElement('div');
