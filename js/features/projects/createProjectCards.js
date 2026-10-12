@@ -5,9 +5,8 @@ import { projects } from './projects.js';
 function createProjectCard() {
 	const grid = document.querySelector('.projects__cards');
 	const cardTemplate = document.getElementById('project-card-template');
-	const firstCard = document.getElementById('first-card');
 
-	if (!grid || !cardTemplate || !firstCard) return;
+	if (!grid || !cardTemplate) return;
 
 	projects.forEach((project) => {
 		/* Klont nur den Content des templates, nicht das template selber. D.h. dass die ID, die wir dem template gegeben haben NICHT geklont und NICHT mehrfach ins HTML eingefügt wird */
@@ -47,7 +46,7 @@ function createProjectCard() {
 			cardImg.classList.add('lazy');
 		}
 
-		grid.insertBefore(card, firstCard);
+		grid.prepend(card);
 	});
 }
 
