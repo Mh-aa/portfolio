@@ -10,9 +10,6 @@ function mobileMenuFunctionality() {
 
 	if (!hamburgerMenuBtn || !menu || !overlay) return;
 
-	// mobileQuery at 800px (= 50em)
-	const mobileQuery = matchMedia('(max-width: 800px)');
-
 	// Prohibit tabbing into the closed menu when in mobile view
 	function handleViewportChange(e) {
 		if (e.matches) {
