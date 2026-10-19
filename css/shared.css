@@ -1,6 +1,8 @@
 :root {
 	--clr-dark: hsl(0, 0%, 10%);
-	--clr-light: hsl(0, 0%, 100%);
+	--clr-middle: hsl(0, 0%, 40%);
+	--clr-light: hsl(0, 0%, 90%);
+	--clr-extralight: hsl(0, 0%, 100%);
 	--clr-accent: hsl(270, 50%, 40%);
 	--clr-accent-middle: hsl(270, 40%, 60%);
 	--clr-accent-light: hsl(270, 30%, 70%);
@@ -45,7 +47,7 @@
 	--skill-tag-padding-x: 1em;
 
 	/* Tag */
-	--tag-padding: 0.75em;
+	--tag-padding: 0.5em;
 
 	--flow-space-sm: 1em;
 	--flow-space: 2em;
@@ -121,7 +123,7 @@ p {
 }
 
 .bg-clr-light {
-	background-color: var(--clr-light);
+	background-color: var(--clr-extralight);
 }
 
 .bg-clr-accent {
@@ -129,7 +131,7 @@ p {
 }
 
 .text-clr-light {
-	color: var(--clr-light);
+	color: var(--clr-extralight);
 }
 
 .fw-bold {
@@ -283,5 +285,5 @@ p {
 }
 
 .footer__meta a:hover {
-	border-bottom-color: var(--clr-light);
+	border-bottom-color: var(--clr-extralight);
 }
