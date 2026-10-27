@@ -4,9 +4,10 @@ function mobileMenuFunctionality() {
 	const hamburgerMenuBtn = document.querySelector('.header__nav-toggle');
 	const menu = document.querySelector('.header__nav');
 	const overlay = document.querySelector('.overlay');
-	let scrollPosition = 0;
+	const header = document.querySelector('.header');
+	let scrollPosition = window.scrollY;
 
-	if (!hamburgerMenuBtn || !menu || !overlay) return;
+	if (!hamburgerMenuBtn || !menu || !overlay || !header) return;
 
 	// mobileQuery at 800px (= 50em)
 	const mobileQuery = matchMedia('(max-width: 800px)');

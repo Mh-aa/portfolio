@@ -65,6 +65,19 @@
 	z-index: 100;
 	border-bottom: 1px solid var(--clr-extralight);
 	box-shadow: var(--main-box-shadow);
+	transform: translateY(0);
+	transform-origin: top center;
+	transition: transform 0.2s ease-out;
+}
+
+.header--hidden {
+	transform: translateY(-6rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.header {
+		transition: none;
+	}
 }
 
 .header__container {
