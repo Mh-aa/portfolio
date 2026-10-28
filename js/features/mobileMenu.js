@@ -1,13 +1,14 @@
 'use strict';
 
+import { mobileQuery } from './utilities/media-queries.js';
+
 function mobileMenuFunctionality() {
 	const hamburgerMenuBtn = document.querySelector('.header__nav-toggle');
 	const menu = document.querySelector('.header__nav');
 	const overlay = document.querySelector('.overlay');
-	const header = document.querySelector('.header');
-	let scrollPosition = window.scrollY;
+	let scrollPosition = 0;
 
-	if (!hamburgerMenuBtn || !menu || !overlay || !header) return;
+	if (!hamburgerMenuBtn || !menu || !overlay) return;
 
 	// mobileQuery at 800px (= 50em)
 	const mobileQuery = matchMedia('(max-width: 800px)');
