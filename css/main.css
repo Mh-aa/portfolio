@@ -421,8 +421,8 @@
 	justify-content: center;
 	align-items: center;
 	gap: var(--space-2);
-	background-color: var(--clr-dark);
-	color: var(--clr-extralight);
+	background: var(--clr-accent-extralight);
+	color: var(--clr-dark);
 	padding: var(--skill-tag-padding-y) var(--skill-tag-padding-x);
 	border-radius: 15px;
 }
@@ -430,7 +430,7 @@
 .knowhow__item--inverted {
 	background-color: var(--clr-extralight);
 	color: var(--clr-dark);
-	border: 3px solid var(--clr-dark);
+	border: 3px dashed var(--clr-accent-extralight);
 }
 
 .knowhow__logo,
